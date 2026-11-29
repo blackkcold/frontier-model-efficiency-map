@@ -16,6 +16,8 @@
     planMode: false,
     sort: { key: "intelligence", dir: -1 }
   };
+  // Rule: default detail should show the current recommended point, not an empty placeholder.
+  state.selectedModel = D.models.find(d => d.status === "current" && d.featured === "frontier-value") || null;
 
   const effortLabel = {none:"None",low:"Low",medium:"Medium",high:"High",xhigh:"XHigh",max:"Max",default:"Default"};
   const q = id => document.getElementById(id);
