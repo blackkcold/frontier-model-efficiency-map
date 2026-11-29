@@ -14,7 +14,8 @@
     yMetric: "normalized",
     selectedModel: null,
     planMode: false,
-    sort: { key: "intelligence", dir: -1 }
+    sort: { key: "intelligence", dir: -1 },
+    query: ""
   };
   // Rule: default detail should show the current recommended point, not an empty placeholder.
   state.selectedModel = D.models.find(d => d.status === "current" && d.featured === "frontier-value") || null;
@@ -510,16 +511,47 @@
     chart=new Chart(q('modelChart'),{type:'scatter',data,options:chartOptions(),plugins:[]});
   }
 
+  // 图表高度按视口实测：让 canvas 完整落在首屏，同时尽量大。
+  // 硬编码 clamp 在矮屏上会把图挤出屏幕，所以量一次实际剩余空间。
+  function fitChartHeight() {
+    const wrap = q('modelCanvasWrap');
+    if (!wrap) return;
+    const top = wrap.getBoundingClientRect().top + window.scrollY;
+    const small = window.innerWidth <= 1000;
+    const ceiling = small ? 560 : 720;
+    // 手机不追求单屏装下（本来就要滚动），给足可读高度即可；
+    // 桌面则让画布底边贴住视口底，尽量填满而不溢出。
+    const room = small
+      ? Math.min(ceiling, Math.round(window.innerHeight * 0.62))
+      : window.innerHeight - top - 12;
+    const h = Math.max(240, Math.min(ceiling, room));
+    wrap.style.setProperty('--chart-h', `${Math.round(h)}px`);
+  }
+
+  // 详情面板填充前后高度不同，必须量两次：先建图，再用实态高度收口。
+  function refitChart() {
+    fitChartHeight();
+    if (chart) { chart.resize(); }
+  }
+  // 不用 requestAnimationFrame：无头/后台标签页里 rAF 可能被暂停，尺寸就永远不更新。
+  function scheduleRefit() {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(refitChart, 60);
+  }
+  let fitTimer = 0;
+
   function sortValue(d,key){
     if(key==='normalized')return normalized(d); if(key==='ratio')return ratio(d); return d[key] ?? '';
   }
   function renderTable(){
     const tbody=q('modelTable').querySelector('tbody'); tbody.innerHTML='';
-    const arr=[...visibleModels()].sort((a,b)=>{
+    const needle=state.query.trim().toLowerCase();
+    const match=d=>!needle||`${d.provider} ${d.family} ${d.effort} ${effortLabel[d.effort]||''}`.toLowerCase().includes(needle);
+    const arr=[...visibleModels()].filter(match).sort((a,b)=>{
       const av=sortValue(a,state.sort.key),bv=sortValue(b,state.sort.key);
       return typeof av==='number'?(av-bv)*state.sort.dir:String(av).localeCompare(String(bv))*state.sort.dir;
     });
-    visiblePending().forEach(d=>{
+    visiblePending().filter(match).forEach(d=>{
       const tr=document.createElement('tr');tr.tabIndex=0;tr.className='unbenchmarked-row';tr.setAttribute('role','button');
       tr.setAttribute('aria-label',d.family+'，官方已发布，AA 待测');
       tr.onclick=()=>pickModel(d);
@@ -539,6 +571,13 @@
       <td>${d.measured?'<span class="tag">实测</span>':'<span class="tag est" title="'+(d.estimateNote||'')+'">估算</span>'}</td>`;
       tbody.appendChild(tr);
     });
+    const count=q('tableCount');
+    if(count){
+      const total=visibleModels().length;
+      count.innerHTML=needle
+        ? `匹配 <b>${tbody.children.length}</b> / ${total} 行`
+        : `${total} 个点 · 按 ${({provider:'厂商',family:'模型',effort:'档位',intelligence:'能力',normalized:'能力',cost:'成本',ratio:'倍率'})[state.sort.key]||'能力'} ${state.sort.dir<0?'降序':'升序'}`;
+    }
   }
 
   function renderPlans(){
@@ -572,19 +611,34 @@
     }
   }
 
+  // 筛选徽章：默认口径不打扰，改动后提示，收起状态也不丢信息
+  function syncFilterBadge(){
+    const badge=q('filtersBadge'); if(!badge) return;
+    const parts=[];
+    if(state.efforts.size!==7) parts.push(`${state.efforts.size}/7 档位`);
+    if(state.yMetric!=='normalized') parts.push('纵轴=Index');
+    if(state.xMetric!=='ratio') parts.push('横轴=USD');
+    badge.textContent=parts.length?parts.join(' · '):'默认口径';
+    badge.classList.toggle('is-custom',parts.length>0);
+  }
+
   function update(){
     syncProviderLegend();
+    syncFilterBadge();
     const visible=visibleModels();
     if(state.selectedModel && !visible.includes(state.selectedModel) && !visiblePending().includes(state.selectedModel)) state.selectedModel=null;
     renderChart();
     renderTable();
     renderModelDetail(state.selectedModel);
     syncPlanToggle();
+    if (chart) scheduleRefit();
     const rec = D.models.find(d=>d.featured==='frontier-value');
     if(rec) q('frontierRatio').textContent=`≈${ratio(rec).toFixed(2)}× Luna Max`;
   }
   function bind(){
     q('agentCorrection').onchange=e=>{state.correction=e.target.checked;update();};
+    const search=q('tableSearch');
+    if(search) search.oninput=e=>{state.query=e.target.value;renderTable();};
     q('planMode').onchange=e=>{
       state.planMode=e.target.checked;
       renderChart();
@@ -598,7 +652,15 @@
     q('modelTable').querySelectorAll('th[data-sort]').forEach(th=>th.onclick=()=>{const k=th.dataset.sort;if(state.sort.key===k)state.sort.dir*=-1;else{state.sort.key=k;state.sort.dir=k==='provider'||k==='family'||k==='effort'?1:-1;}renderTable();});
   }
 
-  makeFilters(); bind(); bindTheme(); renderPlans(); renderSources(); update(); bindModelOrbit();
+  makeFilters(); bind(); bindTheme(); renderPlans(); renderSources();
+  fitChartHeight();
+  update(); bindModelOrbit();
+  refitChart();
+  window.addEventListener("resize", scheduleRefit);
+  if (window.ResizeObserver) {
+    // 容器自身尺寸变化（字体加载、内容变化）也要重算。
+    new ResizeObserver(scheduleRefit).observe(q("modelCanvasWrap").parentElement || document.body);
+  }
   const rec = D.models.find(d=>d.featured==='frontier-value');
   if(rec) q('frontierRatio').textContent=`≈${ratio(rec).toFixed(2)}× Luna Max`;
 })();
