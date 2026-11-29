@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Data snapshot: <strong>2026-11-28</strong> · 8 providers · AA v5.0.2 · No tracking
+  Data snapshot: <strong>2026-11-29</strong> · 8 providers · AA v5.0.2 · No tracking
 </p>
 
 ---
@@ -131,7 +131,11 @@ Artificial Analysis 用于跨厂商能力与单任务成本的统一比较。
 **显式估算**  
 只有在“官方确认该档位存在、但当前 AA 没有对应统一测量”时才补点；UI 使用叉形空心点，并允许一键隐藏。
 
-本轮所有 `current` 点都是 AA v5.0.2 实测，**没有保留任何估算点**；缺档直接不画。AA 现把 GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash 与 Fable 5.1 标为 deprecated，本页同步改为 `deprecated`、默认隐藏，数值保留最后一次同版实测并注明来源版本；GPT-6 Sol（6 点）与 DeepSeek 0910（4 点）保留为旧版历史数据，同样默认隐藏。打开「显示历史/弃用点」才显示，注记版本，不能与 v5 同图比较，也不参与 Pareto。DeepSeek 1017 High 已于 2026-11-01 获得独立 AA 实测，不再挂在待测表。
+本轮所有 `current` 点都是 AA v5.0.2 实测，**没有保留任何估算点**；缺档直接不画。
+
+订阅侧的额度单位是不可比较的另一层：OpenAI 自 **2026-12 起**把 Plus / Pro / Business 的 ChatGPT 与 Codex 用量合并为一份**按 token 计量**的额度（Instant 聊天不计入，官方未公布各档 token 数额），Claude 为 5 小时 + 每周双限，Kimi / GLM / MiMo 为共享额度或 credits。这些都不与 AA 的美元单任务成本换算，主图只画 API 计价的任务成本。
+
+AA 现把 GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash 与 Fable 5.1 标为 deprecated，本页同步改为 `deprecated`、默认隐藏，数值保留最后一次同版实测并注明来源版本；GPT-6 Sol（6 点）与 DeepSeek 0910（4 点）保留为旧版历史数据，同样默认隐藏。打开「显示历史/弃用点」才显示，注记版本，不能与 v5 同图比较，也不参与 Pareto。DeepSeek 1017 High 已于 2026-11-01 获得独立 AA 实测，不再挂在待测表。
 
 ## 方法论
 
@@ -182,6 +186,17 @@ AA Intelligence Index 仍为 **v5.0.1**；本轮新增 Google 于 **11-18** 发�
 - **来源**：[Google — Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) · [AA — Gemini 4 Neon](https://artificialanalysis.ai/models/gemini-4-neon) · [AA 最大值表](https://artificialanalysis.ai/leaderboards/models)
 
 ---
+
+## 2026-11-29 OpenAI 12 月起 ChatGPT 与 Codex 共用一份按 token 计量的额度（AA v5.0.2 不变）
+
+AA Intelligence Index 仍为 **v5.0.2**，主图 66 个 `current` 点的数值本轮一个都没动（`data.js` 的模型行零改动）；本轮唯一实质变化是 OpenAI 官方帮助页确认的 **Plus / Pro / Business 用量口径变更**，这直接影响「买这个套餐每月能跑多少任务」的判断，此前页面完全未记载。
+
+- **官方（美国，ChatGPT / Codex / Business，官方帮助页 11 月更新）**：自 **12 月起**，Plus、Pro、Business 三档的 ChatGPT 与 Codex 用量合并为**同一份额度**，并**改为按 token 计量**；复杂度与所选模型决定消耗，更高级模型和复杂任务消耗更多。**Instant 聊天不计入该额度。** 官方同时说明：价格不变（Plus $20、Pro 从 $100 起、Business $20/席/月年付），合并不等于额度变大，多数用户预期不会更频繁触发重置；达到上限后可等待重置、升级或购买 credits。来源：[Understanding ChatGPT and Codex usage limits](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits) · [ChatGPT Pricing](https://chatgpt.com/pricing/)。
+- **未公布项（不推测）**：官方**未给出**各档具体 token 数额、确切生效日期（仅写「12 月起」）、以及各模型/档位的 token 消耗系数。社区讨论（OpenAI Community 论坛）与第三方解读属未经确认的推断，本页不采用。
+- **为什么不改主图**：额度单位由「消息数/动态限额」变为 token，仍不是美元，也没有官方 token 数额，无法换算成 $/task。按既定规则只改文字口径，不加坐标、不插值、不改基线。
+- **对推荐的影响**：Plan 推荐（ChatGPT Pro 100、Claude Max、GLM Coding Lite、Kimi Plus）**不变**——本次只改额度计量方式，未改变任何模型的能力、API 单价或档位门槛；Pro 100 仍是 $100 档首选，但「Chat 与 Codex 抢同一份额度」已写入 Plan 表注记，属于使用体验风险而非成本结论变化。
+- **同日核验的无变化项**：AA 未换版，榜单 19 个关键点逐项对齐（0 处偏差），仍称 Kimi K3.1 Pro 为最高开放权重模型（47/$3.68）；AA 尚无 GLM-5.4 页面（`/models/glm-5-4` 返回 404）。Anthropic 最新仍为 11-09 Fable 5.2 / Mythos 5.2，$8/$40、Fast $16/$80 未变，Pro $20（年付 $17）/ Max $100 / Ultra $200 与「Fable 在 Max 最多占周额度 50%、Pro 需 usage credits」一致；Google 11-19 后无新文本模型，Argon 引导价 $2/$10 至 11-30、12-01 起 $4/$20，Carbon 同口径；DeepSeek 11-13 后无新公告，`deepseek-flash` 峰谷价未变；Z.ai 价目表仍无 GLM-5.4；Kimi 新套餐 Go/Plus/Pro/Max/Ultra 与旧版存量规则未变，K3.1 Pro 仍 $2/$10；MiMo 仍 V2.6 系列，Token Plan 个人版四档（$6/$16/$50/$100）与团队版三档（Standard/Pro/Max，$16/$50/$100 每席）额度未变；xAI 最新仍为 11-11 Grok Bot 1.0，X Subscription 五档 $0/$8/$30/$100/$200、4×/15×/50× 共用周额度、Grok 4.7 $2/$6（≥200K 为 $4/$12）、旧 SuperGrok 可保留、API 单独计费均未变。
+- **来源**：[OpenAI — ChatGPT and Codex usage limits](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits) · [OpenAI — Pro 档位说明](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers) · [ChatGPT Pricing](https://chatgpt.com/pricing/) · [AA 榜单（v5.0.2）](https://artificialanalysis.ai/leaderboards/models)
 
 ## 2026-11-28 OpenAI Pro 200 纳入 GPT-6.2 Sol Ultrafast（AA v5.0.2 不变）
 
