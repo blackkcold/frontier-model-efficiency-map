@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Data snapshot: <strong>2026-11-29</strong> · 8 providers · AA v5.0.2 · No tracking
+  Data snapshot: <strong>2026-12-01</strong> · 8 providers · AA v5.0.2 · No tracking
 </p>
 
 ---
@@ -102,7 +102,7 @@ consumption ratio = corrected task cost / corrected GPT-6 Luna Max task cost
 
 跨厂商的 ChatGPT allowance、Claude session cap、Kimi credits 等内部额度并不等价，所以主图不直接把订阅额度强行换算到同一条轴上。
 
-Google Gemini 4 系列（Argon / Carbon）的 task cost 使用 AA 当前的**标准价 $4/$20** 口径。Google 官方的引导价 $2/$10 到 11-30 为止，这段时间实际支出约为图上的一半；12-01 起官方价与图一致。Carbon 与 Argon 同为该口径，避免同厂两点落在不同价格基准上。
+Google Gemini 4 系列（Argon / Carbon）的 task cost 使用 AA 的**标准价 $4/$20** 口径。Google 的引导价 $2/$10 已于 **2026-11-30 结束，12-01 起正式按 $4/$20 计费**，因此从本轮起图上数值与实际支出**一致**，此前「11-30 前实际支出约为图上的一半」的说明不再适用。Carbon 与 Argon 同为该口径，避免同厂两点落在不同价格基准上。Gemini 4 Hydrogen 的 $1.50/$7.50 是**全 1M 窗口统一的标准价、没有到期日**，12-01 不上调（11-29 及更早的页面曾误标为引导价）。
 
 ### 3. 长 Agent 修正
 
@@ -149,6 +149,17 @@ AA 现把 GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash 与 Fable 5.1 标为 depr
 v5.0.2 下满足 ≥48 的最低实测成本点是 **GPT-6.2 Sol Medium 52 / $0.41**（同族 High 55 / $0.56 指数更高但贵 37%）。11-20 至 11-24 的页面曾把 Sol Medium 的 53 写成“低于门槛”，与固定门槛矛盾，本轮按既定规则更正。绝对能力现为公开可用的 **Fable 5.2 Max 65 / $26.54**。
 
 这让推荐更接近“这个模型能不能完成目标任务，以及完成它要消耗多少资源”。
+
+## 2026-12-01 Gemini 4 Argon / Carbon 引导价到期转为标准价（AA v5.0.2 不变，模型行零改动）
+
+AA Intelligence Index 仍为 **v5.0.2**，主图 66 个 `current` 点的能力与任务成本本轮**一个都没动**（`data.js` 的模型数值零改动）；本轮实质变化是 **Google 的 Gemini 4 Argon / Carbon 引导价在 11-30 到期**，直接改变「实际支出与图上数值的关系」，同时纠正一处长期存在的错误标注。
+
+- **官方（美国，Gemini Developer API / AI Studio，`aistudio.google.com/docs/pricing` 现价表）**：`gemini-4-argon` 与 `gemini-4-carbon` 的输入价 **$2.00 到 2026-11-30 为止，12-01 起 $4.00**；输出价 **$10.00 至 11-30，12-01 起 $20.00**；隐式缓存 **$0.10 → $0.20**（两者都不支持显式缓存）。因此**从今天起，主图使用的 $4/$20 口径与实际计费完全一致**——11-29 及更早的页面写的「11/30 前实际支出约为图上的一半」已作废。
+- **同批纠正：Gemini 4 Hydrogen 不是引导价。** 官方 11-12 发布博文明确写 Hydrogen 在**整个 1M 窗口**统一按 **$1.50/M 输入、$7.50/M 输出** 计价（"priced flat across its entire 1 million-token context window"），现价表也未列任何到期日或阶梯。此前 `data.js`、`index.html`、README 三处把它写成「引导价 $1.50/$7.50，12/1 起转标准价」，属误标——**12-01 没有任何价格上调**，本轮一并改正，并同步把已过期的 AA Hydrogen Low $0.29 旧值改为 $0.37。
+- **AA 侧无变化**：v5.0.2 未换版；19 个关键点（含 Fable 5.2 Max 65/$26.54、GPT-6.2 Astra Max 62/$4.00、Neon XHigh 62/$6.44、Carbon High 60/$7.76、Sol Max 57/$1.01、Hydrogen XHigh 54/$3.16、Argon High 51/$7.06、Kimi K3.1 Pro 47/$3.68、DeepSeek 1017 Max 32/$0.60、MiMo Pro 30/$0.26）逐项与 `data.js` 比对，**0 处偏差**；榜单仍称 Kimi K3.1 Pro 为最高开放权重模型。
+- **推荐变化：无。** 前沿性价比仍为 **GPT-6.2 Sol · Medium 52 / $0.41**（门槛 ≥48 下最低实测成本）；绝对能力仍为 **Claude Fable 5.2 · Max 65 / $26.54**；开放权重性价比仍为 **DeepSeek V4.1 Flash 1017 · Max 32 / $0.60**（API 口径最低价仍是 MiMo V2.6 Pro 30 / $0.26）。Google 涨价只影响 Google 自身的绝对成本，不改变任何锚点的取值顺序。
+- **同日核验的无变化项**：OpenAI 11-23 起 Chat tab 用 GPT-6.2 后无新模型，`gpt-6.2-astra` $8/$40、`gpt-6.2-sol` $2/$10 与 API 页一致，12 月合并 token 额度的帮助页未公布 token 数额（内容与前一轮相同）；Anthropic 最新仍为 11-09 Fable 5.2 / Mythos 5.2，$8/$40、Fast $16/$80、Pro $20（年付 $17）/ Max $100 / Ultra $200 未变；Google 11-19 Genie 4 后无新文本模型，Gemini 4 四款均无 shutdown 日期；DeepSeek 11-13 后无新公告，`deepseek-flash` 峰谷价（$0.15/$0.30 输入、$0.60/$1.20 输出）未变；Z.ai 价目表仍只有 GLM-5.3 / Flash / FlashX，GLM-5.4 仍无 Model API 与 token 单价；Kimi K3.1 Pro 仍 $2/$10（Highspeed $4/$20），新套餐与旧版存量规则未变；MiMo 仍 V2.6 系列，Token Plan 四档 $6/$16/$50/$100（4.1B/11B/38B/82B Credits）与团队版未变；xAI 最新仍为 11-19 `grok-build-0.1` 停服公告，X Subscription 五档 $0/$8/$30/$100/$200、4×/15×/50× 共用周额度、旧 SuperGrok 可保留、API 单独计费均未变。
+- **来源**：[Gemini Developer API 定价（Argon / Carbon 的 $2→$4、$10→$20 分界）](https://aistudio.google.com/docs/pricing) · [Google — Introducing Gemini 4 Hydrogen（整窗口统一 $1.50/$7.50）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) · [Gemini API 更新日志（Carbon 11-10 与 Hydrogen 11-12 GA）](https://aistudio.google.com/docs/changelog) · [Gemini 弃用表（Gemini 4 四款无 shutdown 日期）](https://aistudio.google.com/docs/deprecations) · [AA 榜单（v5.0.2）](https://artificialanalysis.ai/leaderboards/models) · [AA — Gemini 4 Argon](https://artificialanalysis.ai/models/gemini-4-argon) · [AA — Gemini 4 Carbon](https://artificialanalysis.ai/models/gemini-4-carbon) · [AA — Gemini 4 Hydrogen](https://artificialanalysis.ai/models/gemini-4-hydrogen)
 
 ## 2026-11-11 Gemini 4 Carbon GA（AA v5.0.1，新增 3 点并把 Google 4 系列统一到标准价）
 
