@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Data snapshot: <strong>2026-12-05</strong> · 8 providers · AA v5.0.2 · No tracking
+  Data snapshot: <strong>2026-12-06</strong> · 8 providers · AA v5.0.2 · No tracking
 </p>
 
 ---
@@ -149,6 +149,17 @@ AA 现把 GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash、GLM-5.3 与 Fable 5.1 �
 v5.0.2 下满足 ≥48 的最低实测成本点是 **GPT-6.2 Sol Medium 52 / $0.41**（同族 High 55 / $0.56 指数更高但贵 37%）。11-20 至 11-24 的页面曾把 Sol Medium 的 53 写成“低于门槛”，与固定门槛矛盾，本轮按既定规则更正。绝对能力现为公开可用的 **Fable 5.2 Max 65 / $26.54**。
 
 这让推荐更接近“这个模型能不能完成目标任务，以及完成它要消耗多少资源”。
+
+## 2026-12-06 Google 官方把订阅模型权限改成 Gemini 4 命名，xAI 的 Cursor 更名 Grok Build（AA v5.0.2 不变，模型行零改动）
+
+AA Intelligence Index 仍为 **v5.0.2**；主图 65 个 `current` 点的能力与任务成本本轮**一个都没动**。本轮实质变化都在 Plan 层：Google 的订阅页与对比表已把各档可用模型改写为 Gemini 4 系列，xAI 把 Cursor 并入 Grok Build 品牌。
+
+- **官方（Google，美国，Gemini App / Antigravity / Search AI Mode，2026-11 起的订阅页与帮助页口径，12-06 抓取）**：模型权限按档位重写——**无 AI Plan 只有 Auto**（系统在 Hydrogen 与轻量模型之间自动选择并自动定思考档）；**AI Plus $4.99 含 Gemini 4 Hydrogen**；**AI Pro $19.99 含 Hydrogen + Neon**（官方措辞 "Gemini 4 Neon for deeper analysis"，Neon 自 11-18 取代 Argon 在 App 中的位置）；**Ultra 5x $99.99 / 20x $199.99 含 Hydrogen + Neon + Carbon**，Carbon 为 Ultra 专属（"for coding & complex work"）。用量口径：Plus / Pro 分别为无 AI Plan 的 2× / 4×，Ultra 两档为 AI Pro 的 5× / 20×。
+- **为什么要改**：Plan 表此前仍写「Plus = Flash-Lite + Flash」「Pro 支持 4 Argon」「Ultra 可用 Argon」，是 Gemini 3 代与 Argon 尚在 App 时的记录。Google 官方页面现在两者都不再提，若继续照旧写会与官方权益直接矛盾。**本轮只改 Plan 注记与页面文案，`models` 数组与所有坐标零改动**——模型能力/成本仍全部来自 AA 实测。
+- **官方（xAI，2026-11-30）**：Cursor 更名为 **Grok Build**（桌面 App + 终端 TUI，内核沿用 Cursor 的 agent harness 与第三方模型，IDE 与会话体验不变；产品线统一为 Grok / Grok Build / Grok Bot / Grok API / Grok Origin）。X Subscription 五档价格、4×/15×/50× 共用周额度、Grok Bot 仅 Premium 及以上、旧 SuperGrok 可保留、API 单独计费**均未变**，只是「Cursor」在套餐文案里改称 Grok Build。
+- **推荐变化：无。** 绝对能力仍 **Claude Fable 5.2 · Max 65 / $26.54**；前沿性价比仍 **GPT-6.2 Sol · Medium 52 / $0.41**（≥48 门槛下最低实测成本）；开放权重性价比仍 **DeepSeek V4.1 Flash 1017 · Max 32 / $0.60**。Plan 推荐（ChatGPT Pro 100、Claude Max、GLM Coding Lite、Kimi Plus）不变；Google 各档价格未变，只是权益命名对齐官方。
+- **同日核验的无变化项**：AA 未换版（方法页标题仍为 v5.0.2，最新版本条目仍是 5.0.2），榜单 19 个关键点逐项与 `data.js` 比对 **0 处偏差**（Fable 5.2 Max 65/$26.54、GPT-6.2 Astra Max 62/$4.00、Neon XHigh 62/$6.44、Carbon High 60/$7.76、Opus 5.5 Max 59/$10.04、Sol Max 57/$1.01 与 Medium 52/$0.41、Sonnet 5.5 Max 55/$10.02、Hydrogen XHigh 54/$3.16、Terra Max 51/$0.96、Argon High 51/$7.06、Kimi K3.1 Pro 47/$3.68、Haiku 5.5 Max 37/$0.41、Grok 4.7 XHigh 35/$7.77、DeepSeek 1017 Max 32/$0.60、MiMo Pro 30/$0.26、MiMo Flash 27/$0.13、GLM-5.3 Flash Max 28/$0.58、GLM-5.4 Max 42/$5.08、Luna Max 28/$0.15），榜单仍称 Kimi K3.1 Pro 为最高开放权重模型（47）。OpenAI 12-04 只发 Composer predictions（不计入用量），`gpt-6.2-astra` $8/$40、`gpt-6.2-sol` $2/$10 与 API 页一致，Ultrafast 3×（至 2027-02-28）/之后 6× 未变；Anthropic 最新仍是 11-09 Fable 5.2 / Mythos 5.2（$8/$40，Fast $16/$80，Pro $20 / Max $100 / Ultra $200），官网置顶只是同一篇 11-09 文章的列表刷新，平台侧仅 Terrafom provider 与 Managed Agents on Bedrock 等工具链发布；Google 12-02 至 12-04 另发 Gemini 4 Live / Live Translate（Live API 语音线，无 AA Intelligence 测量）与 Gemini 4 系列 SSD 持久隐式缓存（不加收存储费），文本模型与 $4/$20、$3/$15、$1.50/$7.50 价目未变；DeepSeek 最新公告仍为 11-13，峰谷价（$0.15/$0.30 输入、$0.60/$1.20 输出）未变；Z.ai 价目表 GLM-5.4 / GLM-5.3 均 $1.4/$0.26/$4.4；Kimi K3.1 Pro 仍 $2/$10（Highspeed $4/$20）与五档中国区套餐未变；MiMo 仍 V2.6 系列，Token Plan 四档 $6/$16/$50/$100（4.1B/11B/38B/82B credits）与扣除表（Pro 300/600、Flash 100/200、UltraSpeed 3000/6000 credits per token）未变；xAI API 侧 `grok-4.7` 仍 $2/$6（≥200K 为 $4/$12），`grok-4.6` 同价但 AA v5 仍 N/A。
+- **来源**：[Google — Gemini 订阅页（Plus Hydrogen / Pro Neon / Ultra Carbon）](https://gemini.google/subscriptions/) · [Google — AI plans 对比表（各档模型权限）](https://one.google.com/about/google-ai-plans/) · [Google — About Gemini models（按套餐列可用模型）](https://support.google.com/gemini/answer/18648722?hl=en) · [xAI — Cursor is now Grok Build（11-30）](https://grok.com/news/cursor-is-now-grok-build) · [xAI — The X Subscription](https://grok.com/news/x-subscription) · [AA 榜单（v5.0.2）](https://artificialanalysis.ai/leaderboards/models) · [AA v5.0.2 方法与版本历史](https://artificialanalysis.ai/methodology/intelligence-benchmarking)
 
 ## 2026-12-05 Z.ai GLM-5.4 取得首个 AA v5.0.2 实测（42 / $5.08），GLM-5.3 被 AA 标为 deprecated
 
@@ -402,7 +413,7 @@ Artificial Analysis 于 **2026-10-27 发布 Intelligence Index v5**，并于 **2
 ## 2026-10 快照变化
 
 - **Google AI Ultra（已于 2026-05 宣布，本次修正旧快照）**：不再是单一 $249.99/月；美国官网现列 **Ultra 5x $99.99/月**、**Ultra 20x $199.99/月**，分别提供约 AI Pro 的 5x / 20x Gemini App 与 Antigravity 用量。Google AI Plus 为 $4.99/月、Google AI Pro 为 $19.99/月（美国官网月价）。
-- **Gemini App 个人账号（2026-10-09 起逐步实施）**：Google 专项通知列出 Free 手动可选 Flash-Lite；AI Plus 可选 Flash-Lite / Flash、不再提供手动 Pro；AI Pro 与 Ultra 可选 Flash-Lite / Flash / Pro。AI Plus 生效时间由 Google 单独邮件通知。*通用帮助页仍描述 Auto 自动模型路由/动态访问，故“手动不可选”不等于证明后台绝不使用高级模型；此限制也不等同 Gemini Developer API 政策。*
+- **Gemini App 个人账号（2026-10-09 起逐步实施，已被 2026-12-06 条目取代）**：当时 Google 专项通知列出 Free 手动可选 Flash-Lite；AI Plus 可选 Flash-Lite / Flash、不再提供手动 Pro；AI Pro 与 Ultra 可选 Flash-Lite / Flash / Pro。**现官方订阅页与帮助页已改为 Gemini 4 命名（Plus=Hydrogen、Pro=Hydrogen+Neon、Ultra=Hydrogen+Neon+Carbon），本条仅作历史记录。**当时说明：*通用帮助页仍描述 Auto 自动模型路由/动态访问，故“手动不可选”不等于证明后台绝不使用高级模型；此限制也不等同 Gemini Developer API 政策。*
 - **Gemini reasoning 档位**：官方 Gemini App 帮助文档列出 Low / Medium / High，可手动选择时由账户权限与模型决定。高 thinking level 可能占用更多订阅额度；这是 **Gemini App 产品设置**，未当作独立的 API 模型 benchmark 点。<https://support.google.com/gemini/answer/18648722?hl=en>
 - **来源**：[Google AI 订阅官网](https://gemini.google.com/advanced) · [Google 2026 I/O 官方公告](https://blog.google/products-and-platforms/products/google-one/google-ai-subscriptions/) · [Google Gemini 访问政策](https://support.google.com/gemini/answer/17004136?hl=en) · [通用额度文档](https://support.google.com/gemini/answer/16275805?hl=en)
 
