@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Data snapshot: <strong>2026-12-08</strong> · 8 providers · AA v5.0.2 · No tracking
+  Data snapshot: <strong>2026-12-12</strong> · 8 providers · AA v5.0.2 · No tracking
 </p>
 
 ---
@@ -62,14 +62,14 @@
 
 | Provider | 当前模型族 |
 | --- | --- |
-| OpenAI | GPT-6 Luna · GPT-6.1 Terra · GPT-6.2 Astra · GPT-6.2 Sol · GPT-6.1 Sol / GPT-6 Astra / GPT-6 Sol（AA 标为 deprecated，默认隐藏） |
+| OpenAI | GPT-6 Luna · GPT-6.1 Terra · GPT-6.3 Astra（Low / Medium / High / XHigh / Max）· GPT-6.2 Sol · GPT-6.2 Astra / GPT-6.1 Sol / GPT-6 Astra / GPT-6 Sol（AA 标为 deprecated，默认隐藏） |
 | Anthropic | Claude Haiku 5.5 · Claude Sonnet 5.5 · Claude Opus 5.5 · Claude Fable 5.2（Fable 5.1 已被 AA 标为 deprecated，默认隐藏） |
 | Google | Gemini 4 Argon（12-01 弃用，12-15 起自动路由到 Carbon）· Gemini 4 Carbon（High / Medium / Low）· Gemini 4 Hydrogen（XHigh / High / Medium / Low）· Gemini 4 Neon（XHigh / High / Medium / Low）· Gemini 3.8 Flash（AA 标为 deprecated，默认隐藏） |
 | DeepSeek | V4.1 Flash-1017 Non-reasoning（19 / $0.43）· High（AA v5 29 / $0.46）· Max（32 / $0.60） · V4.1 Flash 0910（历史，默认隐藏） |
 | Z.ai | GLM-5.4（AA v5.0.2 Low 31 / $2.71 · High 36 / $3.30 · Max 42 / $5.08，默认 max 档）· GLM-5.3 Flash（28 / $0.58）；GLM-5.3（AA 标为 deprecated，默认隐藏） |
 | Kimi | Kimi K3.1 Pro（权重 11-04 已在 Hugging Face 开放；AA 于 11-08 前改标为开放权重；Kimi K3 在 v5 为 N/A，已移除） |
 | Xiaomi | MiMo V2.6 Pro · MiMo V2.6 Flash（AA 实测）；Pro UltraSpeed（独立服务档，非 AA 实测点） |
-| xAI | Grok 4.7（AA v5.0.2 Low 31 / $2.92 · High 35 / $6.18 · XHigh 35 / $7.77）· Grok 4.6（AA 标为 deprecated，仅 XHigh 31 / $4.68 有配对实测，默认隐藏） |
+| xAI | Grok 4.7（AA v5.0.2 Low 31 / $3.72 · High 35 / $9.39 · XHigh 35 / $12.43，12-12 AA 重测任务成本）· Grok 4.6（AA 标为 deprecated，仅 XHigh 31 / $4.68 有配对实测，默认隐藏） |
 | 聚合订阅 | OpenCode Go / Go Plus · CommandCode GOAT · Ollama Pro / Max（附每模型美元额度折算） |
 
 ### 当前快照的三个锚点
@@ -77,7 +77,7 @@
 | 目标 | 推荐 | AA Index | AA task cost | 备注 |
 | --- | --- | ---: | ---: | --- |
 | 前沿性价比 | **GPT-6.2 Sol · Medium** | 52 | $0.41 | 门槛 ≥48 下最低实测任务成本；同族 High 55 / $0.56 指数更高但贵 37% |
-| 绝对能力 | **Claude Fable 5.2 · Max** | 65 | $26.54 | 公开可用最高；次高为其同族 XHigh / High（62 / $14.83、$9.08）、GPT-6.2 Astra Max（62 / $4.00）与 Gemini 4 Neon XHigh（62 / $6.44）。日常主力仍建议 Opus 5.5 |
+| 绝对能力 | **Claude Fable 5.2 · Max** | 65 | $26.54 | 公开可用最高；次高为 **GPT-6.3 Astra Max（64 / $6.13）**，再往下是 Fable 5.2 XHigh / High（62 / $14.83、$9.08）、Gemini 4 Neon XHigh（62 / $6.44）。日常主力仍建议 Opus 5.5 |
 | 开放权重性价比 | **DeepSeek V4.1 Flash 1017 · Max** | 32 | $0.60（折算 ≈$0.06） | 已发布权重；放进 OpenCode Go / CommandCode GOAT 后折算约 $0.06/task，指数高于 MiMo 的 30。纯 API 口径下 MiMo V2.6 Pro 仍是最低价（$0.26），折算后 $0.09–$0.17 |
 
 ## 怎么读这张图
@@ -149,6 +149,19 @@ AA 现把 GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash、GLM-5.3、Fable 5.1 与
 v5.0.2 下满足 ≥48 的最低实测成本点是 **GPT-6.2 Sol Medium 52 / $0.41**（同族 High 55 / $0.56 指数更高但贵 37%）。11-20 至 11-24 的页面曾把 Sol Medium 的 53 写成“低于门槛”，与固定门槛矛盾，本轮按既定规则更正。绝对能力现为公开可用的 **Fable 5.2 Max 65 / $26.54**。
 
 这让推荐更接近“这个模型能不能完成目标任务，以及完成它要消耗多少资源”。
+
+## 2026-12-12 OpenAI GPT-6.3 Astra 发布、GPT-6.2 Astra 被 AA 标为弃用；AA 重测 Grok 4.7 与 Haiku 5.5 任务成本（AA v5.0.2 不变）
+
+AA Intelligence Index 仍为 **v5.0.2**，本轮**没有换版**。`current` 点数维持 **68**：新增 GPT-6.3 Astra 五个档位，GPT-6.2 Astra 的五个档位由 `current` 转 `deprecated`（默认隐藏）。主图最高点仍是 Fable 5.2 Max 65，归一化分母不变。
+
+- **官方（OpenAI，2026-12-11，全球，ChatGPT / Codex / API）**：`gpt-6.3-astra` 发布，接替 GPT-6.2 Astra 成为旗舰。API 单价不变：**$8/M 输入、$0.40/M 缓存输入、$40/M 输出**，Fast 模式 $16/$80；**输入超 272K 时整请求按 $16/$60 计**；1.05M 上下文、128K 最大输出、知识截止 2026-05-18。reasoning 档位 **low / medium / high / xhigh / max**（API 默认 medium），另有 persistent reasoning 模式（不给 effort、按时限推进），官方明说该模式与固定档位是两回事。支持 Fast、不支持 Ultrafast。**ChatGPT Plus / Pro / Business 的 Astra 用量提升为 GPT-6.2 时代的 3 倍**，即同价下可跑更多旗舰任务。
+- **AA 第三方实测（2026-12-12 抓取，v5.0.2，6 个档位）**：low **43 / $0.39**、medium **57 / $1.01**、high **61 / $1.95**、xhigh **62 / $2.74**、max **64 / $6.13**、persistent **63 / $18.53**。前五档入图；persistent 是独立模式而非常规 effort 档，图上的 Reasoning 筛选器没有这个档位，暂不入主图，只在注记与本节记录。
+- **弃用口径**：AA 已把 GPT-6.2 Astra 标为 deprecated（页面写 “OpenAI has launched a newer release, GPT-6.3 Astra”，重测频率降为 18 小时），但其 OpenAI API 条目仍是 Active、价格未变，因此本页只跟 AA 的生命周期标签转 `deprecated`，**不写成 API 下线**。
+- **AA 重测（同版，非换版）**：Grok 4.7 三档任务成本大幅上调——Low **31 / $2.92 → $3.72**、High **35 / $6.18 → $9.39**、XHigh **35 / $7.77 → $12.43**（单价仍 $2/$6，是 AA 按每任务 10.4M 输入、105k 输出的实测重算）；Claude Haiku 5.5 五档由 **0.04 / 0.09 / 0.16 / 0.25 / 0.41** 更正为 **0.12 / 0.34 / 0.66 / 1.09 / 1.87**——旧值用的是官方 ≤100K 提示档单价（$0.10/$0.50），AA 的评测任务远超该边界、按 **$0.50/$2.50** 计，本轮改为与 AA 一致。两项都不改变任何锚点，只是把图上的成本改回真实值。
+- **推荐变化：无。** 绝对能力仍 **Claude Fable 5.2 · Max 65 / $26.54**（次高换成 GPT-6.3 Astra Max 64 / $6.13，约为其 1/4 成本）；前沿性价比仍 **GPT-6.2 Sol · Medium 52 / $0.41**（≥48 门槛下最低实测成本，Astra Medium 57 / $1.01 是次优新点）；开放权重性价比仍 **DeepSeek V4.1 Flash 1017 · Max 32 / $0.60**。Plan 推荐（ChatGPT Pro 100、Claude Max、GLM Coding Lite、Kimi Plus）不变，仅 OpenAI 三档的 Astra 用量按官方 3× 记入注记。
+- **观察项**：Google 12-11 公告 Gemini 4 全系的 prompt cache 计费自 **2027-01-12** 起调整（cache 写入按输入价 1.25×，95% 读取折扣改为默认 5 分钟 TTL），尚未生效，不影响当前 AA 任务成本与图上点位。
+- **同日核验的无变化项**：AA 榜单 18 个关键点逐项与 `data.js` 比对 **0 处偏差**（Fable 5.2 Max 65/$26.54、Neon XHigh 62/$6.44、Carbon High 60/$7.76、Opus 5.5 Max 59/$10.04、Sol Max 57/$1.01 与 Medium 52/$0.41、Sonnet 5.5 Max 55/$10.02、Hydrogen XHigh 54/$3.16、Terra Max 51/$0.96、Argon High 51/$7.06、Kimi K3.1 Pro 47/$3.68、DeepSeek 1017 Max 32/$0.60、MiMo Pro 30/$0.26、MiMo Flash 27/$0.13、GLM-5.4 Max 42/$5.08、GLM-5.3 Flash Max 28/$0.58、Luna Max 28/$0.15），榜单仍称 Kimi K3.1 Pro 为最高开放权重模型（47）；Anthropic 仍是 11-09 Fable 5.2 / Mythos 5.2（$8/$40、Fast $16/$80），Pro $20（年付 $17）/ Max $100（含 $100 API credits）/ Ultra $200（含 $200 API credits）与「Fable 在 Max 最多占周额度一半、Pro 走 usage credits」未变；Google 文本模型价目与 $4/$20、$3/$15、$1.50/$7.50 未变，12-10 只发 Gemini Transcribe 1 / Transcribe Live 1（音频线，无 AA Intelligence 测量），Argon 12-15 自动路由 Carbon 仍在日程上；DeepSeek `deepseek-flash` 峰谷价（$0.15/$0.30 输入、$0.60/$1.20 输出）与 1M 上下文未变；Z.ai 价目表 GLM-5.4 / GLM-5.3 仍 $1.4/$0.26/$4.4；Kimi K3.1 Pro 仍 $2/$10（Highspeed $4/$20），K3 $3/$15，K2 系列年底退役；MiMo 仍 V2.6 系列，Token Plan 四档未变；xAI `grok-4.7` 仍 $2/$6、500K 上下文，X Subscription 五档 $0/$8/$30/$100/$200 与 4×/15×/50× 共用周额度、旧 SuperGrok 保留、API 单独计费均未变。
+- **来源**：[OpenAI — Introducing GPT-6.3 Astra（12-11）](https://openai.com/index/introducing-gpt-6-3-astra/) · [OpenAI — gpt-6.3-astra 模型页（档位、272K 阶梯价）](https://developers.openai.com/api/docs/models/gpt-6.3-astra) · [OpenAI — API 定价](https://developers.openai.com/api/docs/pricing) · [AA — GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) · [AA — GPT-6.2 Astra（deprecated）](https://artificialanalysis.ai/models/gpt-6-2-astra) · [AA — Grok 4.7](https://artificialanalysis.ai/models/grok-4-7) · [AA — Claude Haiku 5.5](https://artificialanalysis.ai/models/claude-haiku-5-5) · [Anthropic — Claude Haiku 5.5 定价](https://www.anthropic.com/claude-haiku-5-5) · [Gemini API release notes（12-11 缓存计费）](https://aistudio.google.com/docs/changelog) · [AA v5.0.2 方法](https://artificialanalysis.ai/methodology/intelligence-benchmarking)
 
 ## 2026-12-08 AA 补齐 DeepSeek 1017 非推理档与 GLM-5.4 Low / High 实测，Grok 4.6 取到同版配对数据（AA v5.0.2 不变）
 
