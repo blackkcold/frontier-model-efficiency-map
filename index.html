@@ -141,7 +141,7 @@
       <article class="card">
         <div class="card-label">估算点规则</div>
         <h3>只补齐官方存在但 AA 未测的档位</h3>
-        <p>当前仅为 DeepSeek 1214 提供一个低置信度 Max 情景参考：≈32 / ≈$0.60，按 1017 Max 与官方未变的 token 单价保守估计，不是 AA 实测。图中用叉号标出，可关闭「显示估算」。</p>
+        <p>当前仅为 DeepSeek 1214 提供一个低置信度 Max 情景参考：≈39 / ≈$0.48。能力按两项同名基准的提升估算；成本以 LiveBench 同批任务的降幅映射到旧版 AA 成本，两项均非 1214 AA 实测。图中用叉号标出，可关闭「显示估算」。</p>
       </article>
     </section>
 
@@ -210,7 +210,7 @@
           <h3>Plan 折算（推算）</h3>
           <p>只对<b>官方以美元标额度</b>的订阅折算：<code>折算成本 = AA 单任务成本 ÷ (额度 ÷ 月费)</code>。OpenCode Go、CommandCode GOAT、Ollama Pro/Max 属此类。<a href="https://opencode.ai/docs/console/go/#usage-limits">OpenCode Go / Go Plus</a> 的付费模型共用一个额度；表中各模型上限只在全月额度全部用于该模型时成立，不可相加。折算是假设用满该档额度，不是实际账单。Kimi 月度共享额度、Xiaomi Credits、GLM 积分、xAI 共用周额度单位不可映射，只列原值。折算值标「推算」，永不与 AA 实测混排，也不参与任何推荐门槛。</p>
           <h3>估算策略</h3>
-          <p>参考估算仅用于定位，不参与推荐、Pareto、归一化基准、实测数量或订阅折算。1214 点假设与 1017 Max 的能力、任务 token 数及构成相同，不使用厂商自测推算分数提升。新版实测值仍未知。</p>
+          <p>参考估算仅用于定位，不参与推荐、Pareto、归一化基准、实测数量或订阅折算。<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">官方同表</a>的两项增幅按 <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">AA 方法</a>的 10% / 15% 权重映射（其余 75% 不变，测试设置不同），32 + 0.10×21.9 + 0.15×35.2 ≈ 39。<a href="https://livebench.ai/?trk=article-ssr-frontend-pulse_little-text-block">LiveBench</a> 的总分和 Agentic 提高，设计分略降，不混入 AA。同批 466 题的 <a href="https://livebench.ai/data/20261106/cost.csv">LiveBench 原始成本</a>显示两版 Max 的总支出约降 20%；若比例能迁移到 AA，旧版 $0.60×0.80≈$0.48，实际新版 AA 成本未知。</p>
           <div id="sources" class="sources"></div>
         </div>
       </details>
