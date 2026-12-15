@@ -131,3 +131,5 @@ tr[role="button"]:hover td{background:color-mix(in srgb,var(--blue) 8%,transpare
 .plan-mode-hint:empty{display:none}
 html[data-theme="light"] .plan-line{color:#7a5c14}
 html[data-theme="light"] .plan-line b{color:#906018}
+
+.estimate-mark{margin-left:6px;color:#efc577;font-size:17px;font-weight:750;line-height:1;vertical-align:middle}html[data-theme="light"] .estimate-mark{color:#90550f}
