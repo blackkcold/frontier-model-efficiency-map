@@ -29,7 +29,7 @@
       <div class="hero-title-row">
         <img class="hero-logo" src="assets/logo.svg" alt="Frontier Model Efficiency Map logo" />
         <div class="hero-title-copy">
-          <div class="eyebrow">FRONTIER MODEL EFFICIENCY MAP · 2026-12-12</div>
+          <div class="eyebrow">FRONTIER MODEL EFFICIENCY MAP · 2026-12-15</div>
           <h1>模型 × Reasoning：<span>能力 / 消耗 / Plan</span></h1>
         </div>
       </div>
@@ -55,7 +55,7 @@
         <div class="card-label">前沿性价比 · 推荐</div>
         <h2>GPT‑6.2 Sol · Medium</h2>
         <p>在 AA Index ≥48 的档位里，当前实测任务成本最低：Medium 52 / $0.41（此前页面误把 53 写成「低于门槛」，本轮按固定门槛更正）。同族 High 55 / $0.56 指数更高但贵 37%，按需切换。</p>
-        <div class="metric-row"><span>AA Index <b>52</b></span><span>AA cost <b>$0.41/task</b></span><span id="frontierRatio">≈2.32× Luna Max</span></div>
+        <div class="metric-row"><span>AA Index <b>52</b></span><span>AA cost <b>$0.41/task</b></span><span id="frontierRatio">≈1.74× Luna Max</span></div>
       </article>
       <article class="card rec-card accent-orange">
         <div class="card-label">绝对能力</div>
@@ -148,7 +148,7 @@
     <section class="card table-card">
       <div class="section-heading">
         <div><div class="card-label">RANKING</div><h2>当前筛选结果</h2></div>
-        <div class="table-hint">1017 已有 AA v5.0.2 实测：Non-reasoning 19 / $0.43、High 29 / $0.46、Max 32 / $0.60；0910 历史点默认隐藏。GLM-5.4 三档均实测（Low 31 / $2.71、High 36 / $3.30、Max 42 / $5.08），GLM-5.3 被 AA 标为 deprecated 并默认隐藏；Grok 4.6 已被标为 deprecated，仅 XHigh 31 / $4.68 有配对实测，默认隐藏</div>
+        <div class="table-hint">1017 已有 AA v5.0.2 实测：Non-reasoning 19 / $0.43、High 29 / $0.46、Max 32 / $0.60；0910 历史点默认隐藏。GLM-5.4 三档均实测（Low 31 / $2.71、High 36 / $3.30、Max 42 / $5.08），GLM-5.3 被 AA 标为 deprecated 并默认隐藏；Grok 4.6 已被标为 deprecated，仅 XHigh 31 / $4.68 有配对实测，默认隐藏；DeepSeek 已于 12-14 把 deepseek-flash 升到 V4.1-Flash-1214（价与调用名不变，AA 未测，见待测行）；Gemini 4 Argon 12-15 已 shutdown，默认隐藏</div>
       </div>
       <div class="table-scroll"><table id="modelTable">
         <thead><tr>
@@ -178,14 +178,14 @@
       <p class="disclaimer"><strong>Gemini 4 Carbon（11/10 正式可用）：</strong>Google 把 <code>gemini-4-carbon</code> 从 selected-users 转为对所有付费开发者与企业开放（AI Studio 可直接调用），并同步向全部 AI Ultra 订户在 Antigravity、Gemini App 与 Search AI Mode 开放；官方未列出 AI Pro 的 Carbon 权益。引导价与 Argon 相同：$2/M 输入、$10/M 输出<b>已于 11/30 结束</b>，<b>12/1 起正式按 $4/$20 计费</b>，隐式缓存 $0.10 → $0.20，不支持显式缓存；1M 上下文，默认 thinking 为 medium，无免费层。AA v5.0.2 实测（按 $4/$20 计）：High <strong>60 / $7.76</strong>、Medium <strong>58 / $6.59</strong>、Low <strong>54 / $7.19</strong>；三条均入主图，不做插值（High 的成本 AA 曾在 $5.48 与 $7.76 之间反复，本轮取当前值）。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/" target="_blank" rel="noopener noreferrer">Google 官方公告</a> · <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener noreferrer">Gemini API 定价</a> · <a href="https://artificialanalysis.ai/models/gemini-4-carbon" target="_blank" rel="noopener noreferrer">AA Carbon</a>。</p>
 <p class="disclaimer"><strong>Gemini 4 Neon（11/18 发布）：</strong>Google 于 2026-11-18 正式发布 <code>gemini-4-neon</code>，取代 Argon 在 Gemini App 中对 Pro/Ultra 订户的访问位置；API $3/M 输入、$15/M 输出，无免费层；1M 上下文；推理模型，默认 effort 为 high。AA v5.0.2 实测：XHigh <strong>62 / $6.44</strong>、High <strong>60 / $3.74</strong>、Medium <strong>55 / $1.90</strong>、Low <strong>44 / $0.88</strong>（Low 成本 11-27 被 AA 重测，原 $0.75），四档均入主图。XHigh 是 v5.0.2 中 Google 最高指数点，但 12-11 起已落后于 GPT-6.3 Astra Max 的 64，仍仅次于 Fable 5.2 Max 的 65。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener noreferrer">Google 官方公告</a> · <a href="https://artificialanalysis.ai/models/gemini-4-neon" target="_blank" rel="noopener noreferrer">AA Neon</a>。</p>
       <p class="disclaimer"><strong>Gemini 4 Hydrogen（11/12 GA）：</strong>API 按 <b>整段 1M 窗口统一计费</b> $1.50/M 输入、$7.50/M 输出——这是标准价而非引导价，12/1 不会涨价（此前页面误标为「引导价转标准价」）。AA v5.0.2 四档实测：XHigh <strong>54 / $3.16</strong>、High <strong>51 / $1.87</strong>、Medium <strong>41 / $0.80</strong>、Low <strong>27 / $0.37</strong>（Low 成本 11-27 被 AA 重测，原 $0.29），全部入主图。<a href="https://artificialanalysis.ai/models/gemini-4-hydrogen" target="_blank" rel="noopener noreferrer">AA Hydrogen</a> · <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener noreferrer">Gemini API 定价</a>。</p>
-      <p class="disclaimer"><strong>Gemini 4 Argon（10/13 GA）：</strong>Google 将 <code>gemini-4-argon</code> 从限量预览转为正式开放。Gemini App 与搜索 AI Mode 向符合条件的 AI Pro / Ultra 订户开放，Antigravity 中的 Argon 面向 Ultra；付费 Gemini API 独立计费，不等同 App 订阅额度。API 价格 11/30 前为引导价 $2/M 输入、$10/M 输出，<b>该引导价已结束，12/1 起实际按 $4/M、$20/M 计费</b>；缓存命中输入优惠 95%。官方支持 Low / Medium / High 思考强度，AA v5.0.2 已给出可对比的 High 与 Medium 实测（Low 无匹配成本，不补造）。主图的 Argon 与 Carbon 统一采用 AA 的<b>标准价 $4/$20</b> 口径（Argon High <strong>51 / $7.06</strong>、Medium <strong>48 / $8.63</strong>；High 成本 11-27 被 AA 重测，原 $9.95）；12/1 起图上的 $4/$20 与官方实际支出一致，不再有「图上贵一倍」的偏差。<b>Google 已于 12/1 把 <code>gemini-4-argon</code> 标为弃用：12/15 起 AI Studio 不再可选，API 请求自动路由到 <code>gemini-4-carbon</code> 并按 Carbon 费率计费</b>（同一 schema 与费率，但 Carbon 在复杂任务上可能多花 thinking tokens，输出花费与延迟上升）；本图在 12/15 前仍按 AA 实测保留该点，与 Carbon 同口径比较。<a href="https://aistudio.google.com/docs/deprecations" target="_blank" rel="noopener noreferrer">Gemini 弃用表（Argon 12/15）</a> · <a href="https://ai.google.dev/gemini-api/docs/latest-model" target="_blank" rel="noopener noreferrer">Google API 官方文档</a> · <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener noreferrer">Gemini API 定价</a> · <a href="https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/" target="_blank" rel="noopener noreferrer">Gemini App 官方公告</a>。</p>
+      <p class="disclaimer"><strong>Gemini 4 Argon（10/13 GA）：</strong>Google 将 <code>gemini-4-argon</code> 从限量预览转为正式开放。Gemini App 与搜索 AI Mode 向符合条件的 AI Pro / Ultra 订户开放，Antigravity 中的 Argon 面向 Ultra；付费 Gemini API 独立计费，不等同 App 订阅额度。API 价格 11/30 前为引导价 $2/M 输入、$10/M 输出，<b>该引导价已结束，12/1 起实际按 $4/M、$20/M 计费</b>；缓存命中输入优惠 95%。官方支持 Low / Medium / High 思考强度，AA v5.0.2 已给出可对比的 High 与 Medium 实测（Low 无匹配成本，不补造）。主图的 Argon 与 Carbon 统一采用 AA 的<b>标准价 $4/$20</b> 口径（Argon High <strong>51 / $7.06</strong>、Medium <strong>48 / $8.63</strong>；High 成本 11-27 被 AA 重测，原 $9.95）；12/1 起图上的 $4/$20 与官方实际支出一致，不再有「图上贵一倍」的偏差。<b>Google 已于 12/1 把 <code>gemini-4-argon</code> 标为弃用：12/15 起 AI Studio 不再可选，API 请求自动路由到 <code>gemini-4-carbon</code> 并按 Carbon 费率计费</b>（同一 schema 与费率，但 Carbon 在复杂任务上可能多花 thinking tokens，输出花费与延迟上升）。<b>该 shutdown 已于 2026-12-15 生效</b>：AI Studio 不再可选，API 请求自动路由到 Carbon 并按 Carbon 费率计费；本页随之把 Argon 两档转为 <code>deprecated</code>、默认隐藏，保留最后一次 v5.0.2 实测值作为历史参考，不再与 Carbon 混作可用点比较。需要同等能力请看 Carbon High <strong>60 / $7.76</strong> 或 Neon，别再用 Argon 的 51 与 48 做选型判断。<a href="https://aistudio.google.com/docs/deprecations" target="_blank" rel="noopener noreferrer">Gemini 弃用表（Argon 12/15）</a> · <a href="https://ai.google.dev/gemini-api/docs/latest-model" target="_blank" rel="noopener noreferrer">Google API 官方文档</a> · <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener noreferrer">Gemini API 定价</a> · <a href="https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/" target="_blank" rel="noopener noreferrer">Gemini App 官方公告</a>。</p>
       <p class="disclaimer"><strong>Kimi 中国区新套餐（11/05 更新）：</strong>Go ¥49、Plus ¥99、Pro ¥199、Max ¥699、Ultra ¥1,399/月（连续包年 ¥13,428，折合 ¥1,119/月；Ultra 为 28× Agent 额度、4 个 Agent 并行）；新 Go 不含 Kimi Code，Plus 起支持 Kimi Code。新套餐 Kimi Code 取消每周限额，但滚动 5 小时限额及所有功能共享的月度额度仍生效；Andante / Moderato / Allegretto / Allegro 属于继续可用的旧版存量订阅，未自动迁移。<a href="https://www.kimi.com/help/membership/membership-pricing" target="_blank" rel="noopener noreferrer">官方定价</a> · <a href="https://www.kimi.com/help/kimi-code/benefits" target="_blank" rel="noopener noreferrer">新旧限额规则</a>。</p>
       <p class="disclaimer"><strong>Google 订阅的模型权限（2026-11 官方页面口径）：</strong>Google 订阅页与 One 对比表已改用 Gemini 4 系列命名——<b>AI Plus $4.99 含 Hydrogen</b>、<b>AI Pro $19.99 含 Hydrogen + Neon（Neon 自 11-18 取代 Argon 在 App 中的位置）</b>、<b>Ultra $99.99 / $199.99 含 Hydrogen + Neon + Carbon</b>（Carbon 为 Ultra 专属，用于 coding 与长周期复杂任务）。无 AI Plan 时只有 Auto，由系统在 Hydrogen 与轻量模型间自动选择。用量层面 Plus / Pro 分别为无 AI Plan 的 2× / 4×，Ultra 5x / 20x 为 AI Pro 的 5× / 20×。手动模型选择、Auto 自动路由与 Developer API 额度须分别看待；API 另计费。<a href="https://gemini.google/subscriptions/" target="_blank" rel="noopener noreferrer">官方订阅页</a> · <a href="https://one.google.com/about/google-ai-plans/" target="_blank" rel="noopener noreferrer">官方套餐对比表</a> · <a href="https://support.google.com/gemini/answer/18648722?hl=en" target="_blank" rel="noopener noreferrer">Gemini 模型权限帮助页</a>。</p>
       <div class="table-scroll"><table id="planTable">
         <thead><tr><th>Provider</th><th>Plan</th><th>价格</th><th>适合</th><th>说明</th></tr></thead><tbody></tbody>
       </table></div>
       <p class="disclaimer"><strong>Anthropic / OpenAI 套餐政策（10-28 至 10-30）：</strong>Claude 的 $200 档已由 <strong>Max 20x 更名为 Ultra</strong>（价格不变、存量自动迁移）：每周 10× Pro、认证账户无 5 小时上限、含 $200/月 API credit；$100 档定名 <strong>Claude Max</strong>（5× Pro + $100/月 credit）。Fable（5.2）在 Max/Ultra 内最多占周额度 50%，Pro 需 usage credits。OpenAI 于 10-29 将 Pro 100/Pro 500 的 Work/Codex 内含用量翻倍，并取消 9-29 的 Pro 200 削减，Pro 200 一并翻倍到同一上限；10-28 起 Pro/Business 另可领月度 API credits（Pro 100/200/500 为 $100/$200/$500，按量到期不结转，与 ChatGPT 用量分开）。<strong>另据官方 11 月帮助页：自 12 月起，Plus / Pro / Business 的 ChatGPT 与 Codex 用量合并为一份按 token 计量的额度</strong>（Instant 聊天不计入），官方未公布各档具体 token 数额与确切生效日；订阅价格不变。<a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan" target="_blank" rel="noopener noreferrer">Anthropic Ultra</a> · <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">OpenAI 发布说明</a> · <a href="https://developers.openai.com/api/docs/guides/chatgpt-api-credits" target="_blank" rel="noopener noreferrer">OpenAI API credits</a>。</p>
-      <p class="disclaimer">套餐、促销与限额变化频繁；本页记录的是 2026-12-12 可核实信息。购买前以各厂商结算页为准。</p>
+      <p class="disclaimer">套餐、促销与限额变化频繁；本页记录的是 2026-12-15 可核实信息。购买前以各厂商结算页为准。</p>
     </section>
 
     <section class="card methodology-card">
@@ -195,7 +195,7 @@
           <h3>统一能力口径</h3>
           <p>能力优先采用 Artificial Analysis Intelligence Index v5.0.2：同一套跨厂商评测。图中“综合能力”仅做线性归一：<code>AA Index / 当前图内最高点 × 100</code>，当前为 Claude Fable 5.2 Max 65，代码按 <code>Math.max</code> 动态计算。没有把厂商自报 benchmark 混进纵轴。</p>
           <h3>统一消耗口径</h3>
-          <p>跨厂商无法直接比较 ChatGPT Work allowance、Claude session cap、Kimi credits 等内部额度。因此主图采用 AA 的 <em>Cost per Intelligence Index Task</em>：它把输入、缓存、reasoning 与回答 token 按各 benchmark 权重汇总，更适合跨厂商。倍率以 GPT‑6 Luna Max 的 $0.15/task 为基准；启用长任务修正时基准也同步乘 Max 系数，因此仍严格等于 1×。</p>
+          <p>跨厂商无法直接比较 ChatGPT Work allowance、Claude session cap、Kimi credits 等内部额度。因此主图采用 AA 的 <em>Cost per Intelligence Index Task</em>：它把输入、缓存、reasoning 与回答 token 按各 benchmark 权重汇总，更适合跨厂商。倍率以 GPT‑6 Luna Max 的 $0.20/task 为基准；启用长任务修正时基准也同步乘 Max 系数，因此仍严格等于 1×。</p>
           <h3>Plan 折算（推算）</h3>
           <p>只对<b>官方以美元标额度</b>的订阅折算：<code>折算成本 = AA 单任务成本 ÷ (额度 ÷ 月费)</code>。OpenCode Go、CommandCode GOAT、Ollama Pro/Max 属此类；Kimi 月度共享额度、Xiaomi Credits、GLM 积分、xAI 共用周额度单位不可映射，只列原值。折算值标「推算」，永不与 AA 实测混排，也不参与任何推荐门槛。</p>
           <h3>估算策略</h3>
@@ -205,7 +205,7 @@
       </details>
     </section>
 
-    <footer>Data snapshot: 2026-12-12 · Static site · No tracking · Built for GitHub Pages</footer>
+    <footer>Data snapshot: 2026-12-15 · Static site · No tracking · Built for GitHub Pages</footer>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
