@@ -137,7 +137,8 @@
       const per = Math.round((p.tasks ?? p.offer.monthly * p.factor) / d.cost);
       return `${names} → $${p.cost.toFixed(p.cost < 0.01 ? 3 : 2)}/task · 约 ${per} 次/月`;
     }).join(" ｜ ");
-    return `<span class="plan-line"><b>Plan 折算</b>（推算，非 AA 实测）${rows}</span>`;
+    const goNote = pts.some(p => p.offer.id === "opencode-go" || p.offer.id === "opencode-go-plus") ? "｜Go / Go Plus：单模型用满共享额度的情景，不叠加，不是实际账单。" : "";
+    return `<span class="plan-line"><b>Plan 折算</b>（推算，非 AA 实测）${rows}${goNote}</span>`;
   }
 
   function visibleModels() {

@@ -208,7 +208,7 @@
           <h3>统一消耗口径</h3>
           <p>跨厂商无法直接比较 ChatGPT Work allowance、Claude session cap、Kimi credits 等内部额度。因此主图采用 AA 的 <em>Cost per Intelligence Index Task</em>：它把输入、缓存、reasoning 与回答 token 按各 benchmark 权重汇总，更适合跨厂商。倍率以 GPT‑6 Luna Max 的 $0.20/task 为基准；启用长任务修正时基准也同步乘 Max 系数，因此仍严格等于 1×。</p>
           <h3>Plan 折算（推算）</h3>
-          <p>只对<b>官方以美元标额度</b>的订阅折算：<code>折算成本 = AA 单任务成本 ÷ (额度 ÷ 月费)</code>。OpenCode Go、CommandCode GOAT、Ollama Pro/Max 属此类；Kimi 月度共享额度、Xiaomi Credits、GLM 积分、xAI 共用周额度单位不可映射，只列原值。折算值标「推算」，永不与 AA 实测混排，也不参与任何推荐门槛。</p>
+          <p>只对<b>官方以美元标额度</b>的订阅折算：<code>折算成本 = AA 单任务成本 ÷ (额度 ÷ 月费)</code>。OpenCode Go、CommandCode GOAT、Ollama Pro/Max 属此类。<a href="https://opencode.ai/docs/console/go/#usage-limits">OpenCode Go / Go Plus</a> 的付费模型共用一个额度；表中各模型上限只在全月额度全部用于该模型时成立，不可相加。折算是假设用满该档额度，不是实际账单。Kimi 月度共享额度、Xiaomi Credits、GLM 积分、xAI 共用周额度单位不可映射，只列原值。折算值标「推算」，永不与 AA 实测混排，也不参与任何推荐门槛。</p>
           <h3>估算策略</h3>
           <p>参考估算仅用于定位，不参与推荐、Pareto、归一化基准、实测数量或订阅折算。1214 点假设与 1017 Max 的能力、任务 token 数及构成相同，不使用厂商自测推算分数提升。新版实测值仍未知。</p>
           <div id="sources" class="sources"></div>
