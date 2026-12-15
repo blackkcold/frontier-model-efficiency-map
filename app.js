@@ -403,10 +403,13 @@
       const button=document.createElement("button");
       button.type="button";button.className="orbit-choice";
       button.style.setProperty("--provider-color",D.providerColors[p.d.provider]);
+      const displayRatio=metric(p.d, 'ratio')+' Luna';
+      const subtitle=(p.d.measured ? p.d.provider+' · '+effortLabel[p.d.effort]+' · ' : '估算 · ')+displayRatio;
       button.innerHTML='<span class="orbit-number" aria-hidden="true">'+(i+1)+'</span>'+
         '<span class="orbit-choice-text"><strong>'+p.d.family+'</strong><small>'+
-        p.d.provider+' · '+effortLabel[p.d.effort]+' · '+(p.d.measured ? '' : '参考估算 · ≈')+ratio(p.d).toFixed(2)+'× Luna</small></span>';
-      button.setAttribute("aria-label",(i+1)+" 号：查看 "+p.d.family+" "+effortLabel[p.d.effort]+" 的详情");
+        subtitle+'</small></span>';
+      button.setAttribute("aria-label",(i+1)+" 号：查看 "+p.d.family+" "+effortLabel[p.d.effort]+" 的详情"+
+        (p.d.measured ? '' : '，消耗参考：'+displayRatio));
       if(positions){
         button.style.left=group.anchor.x+"px";button.style.top=group.anchor.y+"px";
         button.style.setProperty("--orbit-x",(positions[i].x-group.anchor.x)+"px");
