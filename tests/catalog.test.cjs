@@ -24,7 +24,7 @@ test('1214 has one unranked scenario and a separate pending release record', () 
   assert.ok(D.planOffers.every(p => !(estimate.family in (p.limits || {})) && !(estimate.family in (p.served || {}))));
   const anchor = D.models.find(d => /1017/.test(d.family) && d.effort === 'max');
   assert.equal(estimate.intelligence, Math.round(anchor.intelligence + 0.10 * (61.1 - 39.2) + 0.15 * (46.5 - 11.3)));
-  assert.equal(estimate.cost, anchor.cost);
+  assert.equal(estimate.cost, Number((anchor.cost * (51.022481 / 63.786939)).toFixed(2)));
 });
 test('1017 is historical and not recommended from subscription-cost carryovers', () => {
   const archived = D.models.filter(d => /1017/.test(d.family));

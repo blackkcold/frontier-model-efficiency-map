@@ -65,7 +65,7 @@
 | OpenAI | GPT-6 Luna · GPT-6.1 Terra · GPT-6.3 Astra（五档固定推理 + 独立 Persistent 模式）· GPT-6.2 Sol · GPT-6.2 Astra / GPT-6.1 Sol / GPT-6 Astra / GPT-6 Sol（AA 标为 deprecated，默认隐藏） |
 | Anthropic | Claude Haiku 5.5 · Claude Sonnet 5.5 · Claude Opus 5.5 · Claude Fable 5.2（Fable 5.1 已被 AA 标为 deprecated，默认隐藏） |
 | Google | Gemini 4 Carbon（High / Medium / Low）· Gemini 4 Hydrogen（XHigh / High / Medium / Low）· Gemini 4 Neon（XHigh / High / Medium / Low）· Gemini 4 Argon（**12-15 已 shutdown**，API 自动路由 Carbon，转 deprecated 默认隐藏）· Gemini 3.8 Flash（AA 标为 deprecated，默认隐藏） |
-| DeepSeek | V4.1 Flash 1214 已服务公开 API，官方已发布 / AA 待测；主图另提供 Max 参考情景（≈39 / ≈$0.60），不排名。1017 三档和 0910 仅在历史开关开启时显示 |
+| DeepSeek | V4.1 Flash 1214 已服务公开 API，官方已发布 / AA 待测；主图另提供 Max 参考情景（≈39 / ≈$0.48），不排名。1017 三档和 0910 仅在历史开关开启时显示 |
 | Z.ai | GLM-5.4（AA v5.0.2 Low 31 / $2.71 · High 36 / $3.30 · Max 42 / $5.08，默认 max 档）· GLM-5.3 Flash（28 / $0.58）；GLM-5.3（AA 标为 deprecated，默认隐藏） |
 | Kimi | Kimi K3.1 Pro（权重 11-04 已在 Hugging Face 开放；AA 于 11-08 前改标为开放权重；Kimi K3 在 v5 为 N/A，已移除） |
 | Xiaomi | MiMo V2.6 Pro · MiMo V2.6 Flash（AA 实测）；Pro UltraSpeed（独立服务档，非 AA 实测点） |
@@ -133,7 +133,7 @@ Artificial Analysis 用于跨厂商能力与单任务成本的统一比较。
 **显式估算**  
 只有在“官方确认该档位存在、但当前 AA 没有对应统一测量”时才补点；UI 使用叉形空心点，并允许一键隐藏。
 
-当前默认显示 AA v5.0.2 实测和 **1 个独立标注的参考估算**：1214 Max 情景 ≈39 / ≈$0.60。以 [AA 的 1017 Max 实测](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017) 为锚，采用 [DeepSeek 官方同表](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) 的 Terminal-Bench 4.1 39.2→61.1 与 Terminal-Bench-Science 11.3→46.5；按 [AA v5.0.2 方法](https://artificialanalysis.ai/methodology/intelligence-benchmarking)套用同名项目 10% / 15% 权重，其余 75% 假设不变：32 + 0.10×21.9 + 0.15×35.2 = 39.47，图中约 39。厂商和 AA 的测试设置不同，这不是可验证的 AA 预测。[LiveBench](https://livebench.ai/?trk=article-ssr-frontend-pulse_little-text-block) 独立总分 70.3→72.6、Agentic 38.8→45.8、推理 89.1→91.1，设计 79.8→77.4；不混入 AA 公式。≈$0.60 仅参照旧版，虽 [官方 token 单价](https://api-docs.deepseek.com/quick_start/pricing/)未变，新版任务 token 用量和构成仍未知。真实新版结果仍未知；该估算不参与排名、推荐、Pareto、归一化基准、实测数量或 Plan 折算，可关闭「显示估算」。
+当前默认显示 AA v5.0.2 实测和 **1 个独立标注的参考估算**：1214 Max 情景 ≈39 / ≈$0.48。以 [AA 的 1017 Max 实测](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017) 为锚，采用 [DeepSeek 官方同表](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) 的 Terminal-Bench 4.1 39.2→61.1 与 Terminal-Bench-Science 11.3→46.5；按 [AA v5.0.2 方法](https://artificialanalysis.ai/methodology/intelligence-benchmarking)套用同名项目 10% / 15% 权重，其余 75% 假设不变：32 + 0.10×21.9 + 0.15×35.2 = 39.47，图中约 39。厂商和 AA 的测试设置不同，这不是可验证的 AA 预测。[LiveBench](https://livebench.ai/?trk=article-ssr-frontend-pulse_little-text-block) 独立总分 70.3→72.6、Agentic 38.8→45.8、推理 89.1→91.1，设计 79.8→77.4；不混入 AA 公式。对照 [LiveBench 原始分数](https://livebench.ai/data/20261106/table.csv)，1214 推理 91.1 高于 GPT-6.3 Astra 90.1，但低于 GPT-6 Astra 92.7；综合约 72.6 vs 85.0 / 84.3，长程 Agentic 45.8 vs 74.4 / 74.7，不能称整体追平。成本以 [LiveBench 原始费用](https://livebench.ai/data/20261106/cost.csv) 同批 466 道题、两版 Max 各科费用之和估算（$63.786939→$51.022481，约降 20%）：若该比例可迁移到 AA，旧版 $0.60×0.799889≈$0.48。改用套题加权约 $0.44，完全不迁移约 $0.60；这些是不同假设的结果，不是置信区间。未使用 LiveBench 成功单价，不把套题成本视作 AA 测量。真实新版结果仍未知；该估算不参与排名、推荐、Pareto、归一化基准、实测数量或 Plan 折算，可关闭「显示估算」。
 
 订阅侧的额度单位是不可比较的另一层：OpenAI 自 **2026-12 起**把 Plus / Pro / Business 的 ChatGPT 与 Codex 用量合并为一份**按 token 计量**的额度（Instant 聊天不计入，官方未公布各档 token 数额），Claude 为 5 小时 + 每周双限，Kimi / GLM / MiMo 为共享额度或 credits。这些都不与 AA 的美元单任务成本换算，主图只画 API 计价的任务成本。
 
