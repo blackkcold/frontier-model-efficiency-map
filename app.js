@@ -5,7 +5,7 @@
   const baselineRaw = D.baseline.costPerTask;
   const state = {
     providers: new Set(Object.keys(D.providerColors)),
-    efforts: new Set(["none","low","medium","high","xhigh","max","default"]),
+    efforts: new Set(["none","low","medium","high","xhigh","max","persistent","default"]),
     showEstimated: true,
     showDeprecated: false,
     correction: true,
@@ -19,7 +19,7 @@
   // Rule: default detail should show the current recommended point, not an empty placeholder.
   state.selectedModel = D.models.find(d => d.status === "current" && d.featured === "frontier-value") || null;
 
-  const effortLabel = {none:"None",low:"Low",medium:"Medium",high:"High",xhigh:"XHigh",max:"Max",default:"Default"};
+  const effortLabel = {none:"None",low:"Low",medium:"Medium",high:"High",xhigh:"XHigh",max:"Max",persistent:"Persistent",default:"Default"};
   const q = id => document.getElementById(id);
 
 
@@ -99,7 +99,7 @@
       el.innerHTML = '<div class="model-detail-empty">点击散点或展开后的模型标签查看详情（悬浮不改变选择）</div>';
       return;
     }
-    const pending = d.benchmarkStatus === "pending";
+    const pending = d.status === "pending";
     const dataTag = pending ? '<span class="tag est">当前版 · 待 AA 实测</span>' : d.measured
       ? '<span class="tag">第三方统一实测</span>'
       : '<span class="tag est">估算 / 插值</span>';
@@ -109,7 +109,7 @@
     el.innerHTML = `
       <div class="model-detail-main">
         <div class="card-label">MODEL DETAIL</div>
-        <h3>${d.family} · ${effortLabel[d.effort]}</h3>${d.modelId ? `<small class="model-id">${d.modelId}</small>` : ""}
+        <h3>${d.family}${d.effort ? " · " + effortLabel[d.effort] : ""}</h3>${d.modelId ? `<small class="model-id">${d.modelId}</small>` : ""}
         <p>${d.provider} ${dataTag} ${statusTag}</p>
       </div>
       <div class="detail-metric"><span>AA Intelligence</span><b>${pending ? 'N/A' : d.intelligence}</b></div>
@@ -146,10 +146,11 @@
   }
 
   function visiblePending() {
-    return (D.unbenchmarkedModels || []).filter(d => state.providers.has(d.provider) && state.efforts.has(d.effort));
+    return (D.unbenchmarkedModels || []).filter(d => state.providers.has(d.provider) && (!d.effort || state.efforts.has(d.effort)));
   }
 
   const providerNames = Object.keys(D.providerColors);
+  q("providerCount").textContent = `${providerNames.length} providers`;
   // A default all-provider selection is neutral. First click isolates one,
   // subsequent clicks add or remove vendors. Click the last one to reset.
   function toggleProvider(provider) {
@@ -200,7 +201,7 @@
       update();
     });
     const ef = q("effortFilters");
-    ["none","low","medium","high","xhigh","max","default"].forEach(effort => {
+    ["none","low","medium","high","xhigh","max","persistent","default"].forEach(effort => {
       const b = document.createElement("button"); b.className="pill active"; b.textContent=effortLabel[effort];
       b.onclick=()=>{state.efforts.has(effort)?state.efforts.delete(effort):state.efforts.add(effort);b.classList.toggle("active");update();};
       ef.appendChild(b);
@@ -515,18 +516,28 @@
   }
   function renderTable(){
     const tbody=q('modelTable').querySelector('tbody'); tbody.innerHTML='';
+    const pendingTable = q("pendingSection");
+    const pendingBody = pendingTable.querySelector("tbody");
+    pendingBody.replaceChildren();
+    const pending = visiblePending();
+    pendingTable.hidden = !pending.length;
     const arr=[...visibleModels()].sort((a,b)=>{
       const av=sortValue(a,state.sort.key),bv=sortValue(b,state.sort.key);
       return typeof av==='number'?(av-bv)*state.sort.dir:String(av).localeCompare(String(bv))*state.sort.dir;
     });
-    visiblePending().forEach(d=>{
+    pending.forEach(d=>{
       const tr=document.createElement('tr');tr.tabIndex=0;tr.className='unbenchmarked-row';tr.setAttribute('role','button');
       tr.setAttribute('aria-label',d.family+'，官方已发布，AA 待测');
-      tr.onclick=()=>pickModel(d);
-      tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickModel(d);}};
+      const openPending = () => {
+        pickModel(d);
+        q("modelDetail").setAttribute("tabindex", "-1");
+        q("modelDetail").focus();
+      };
+      tr.onclick=openPending;
+      tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPending();}};
       const color = D.providerColors[d.provider] || "currentColor";
-      tr.innerHTML=`<td><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${color};margin-right:5px"></i>${d.provider}</span></td><td>${d.family} <span class="tag est">当前版 · 待测</span></td><td>${effortLabel[d.effort]||d.effort}</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>待 AA 独立测量</td>`;
-      tbody.appendChild(tr);
+      tr.innerHTML=`<td><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${color};margin-right:5px"></i>${d.provider}</span></td><td>${d.family} <span class="tag est">当前版 · 待测</span></td><td>${effortLabel[d.effort]||"—"}</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>待 AA 独立测量</td>`;
+      pendingBody.appendChild(tr);
     });
     arr.forEach(d=>{
       const tr=document.createElement('tr');
