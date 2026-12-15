@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash 1214 Max 跨基准参考
 
-2026-12-15。AA 统一实测仍待发布。**能力 35–45、成本 $0.48–$0.60 是情景跨度，不是置信区间、能力排名或实际账单。** 图上的叉号只定位中心。
+> 预发布历史记录（2026-12-15）。此前情景为能力 35–45、成本 $0.48–$0.60，并非置信区间或实测。随后 [AA v5.0.2 模型实测](https://artificialanalysis.ai/models/deepseek-v4-1-flash)和[端点表](https://artificialanalysis.ai/models/deepseek-v4-1-flash/providers)确认 DeepSeek 官方 API 的 Max 为 **41 / $0.86**；能力落在旧情景范围，成本超出。现行图已替换为实测；下文保留当时的假设，不用于当前排名。这也表明 LiveBench 的相对成本不能平移到 AA。
 
 ## 可直接比较的独立实测
 

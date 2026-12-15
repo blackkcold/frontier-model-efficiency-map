@@ -6,30 +6,22 @@ const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(require.resolve('../data.js'), 'utf8'), context);
 const D = context.window.MODEL_DATA;
 
-test('1214 has one unranked scenario and a separate pending release record', () => {
-  const pending = D.unbenchmarkedModels.find(d => d.modelId === 'deepseek-flash');
-  assert.match(pending.family, /1214/);
-  assert.equal(pending.status, 'pending');
-  assert.equal(pending.intelligence, null);
-  assert.equal(pending.cost, null);
-  assert.equal(pending.measured, false);
-
-  const estimates = D.models.filter(d => d.family === pending.family || d.modelId === pending.modelId);
-  assert.equal(estimates.length, 1);
-  const [estimate] = estimates;
-  assert.equal(estimate.effort, 'max');
-  assert.equal(estimate.benchmarkStatus, 'estimate');
-  assert.equal(estimate.measured, false);
-  assert.equal(estimate.featured, undefined);
-  assert.ok(D.planOffers.every(p => !(estimate.family in (p.limits || {})) && !(estimate.family in (p.served || {}))));
-  const anchor = D.models.find(d => /1017/.test(d.family) && d.effort === 'max');
-  assert.deepEqual(Array.from(estimate.intelligenceRange), [35, 45]);
-  assert.deepEqual(Array.from(estimate.costRange), [0.48, anchor.cost]);
-  assert.equal(estimate.costRange[0], Number((anchor.cost * (51.022481 / 63.786939)).toFixed(2)));
-  for (const [center, range] of [[estimate.intelligence, estimate.intelligenceRange], [estimate.cost, estimate.costRange]]) {
-    assert.ok(range[0] < range[1]);
-    assert.ok(Math.abs(center - (range[0] + range[1]) / 2) < .0001);
-  }
+test('1214 contributes exactly one current, paired AA Max measurement', () => {
+  const lookup = d => /1214/.test(d.family) || d.modelId === 'deepseek-flash';
+  const points = D.models.filter(lookup);
+  assert.equal(points.length, 1);
+  assert.ok(D.unbenchmarkedModels.every(d => !lookup(d)));
+  const [d] = points;
+  assert.equal(d.status, 'current');
+  assert.equal(d.measured, true);
+  assert.equal(d.effort, 'max');
+  assert.equal(d.intelligence, 41);
+  assert.equal(d.cost, 0.86);
+  assert.equal(d.benchmarkStatus, undefined);
+  assert.equal(d.intelligenceRange, undefined);
+  assert.equal(d.costRange, undefined);
+  assert.ok(D.planOffers.every(p => !(d.family in (p.limits || {})) && !(d.family in (p.served || {}))));
+  assert.ok(D.sources.some(s => s.url === 'https://artificialanalysis.ai/models/deepseek-v4-1-flash/providers'));
 });
 test('1017 is historical and not recommended from subscription-cost carryovers', () => {
   const archived = D.models.filter(d => /1017/.test(d.family));

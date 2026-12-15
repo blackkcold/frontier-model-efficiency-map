@@ -65,7 +65,7 @@
 | OpenAI | GPT-6 Luna · GPT-6.1 Terra · GPT-6.3 Astra（五档固定推理 + 独立 Persistent 模式）· GPT-6.2 Sol · GPT-6.2 Astra / GPT-6.1 Sol / GPT-6 Astra / GPT-6 Sol（AA 标为 deprecated，默认隐藏） |
 | Anthropic | Claude Haiku 5.5 · Claude Sonnet 5.5 · Claude Opus 5.5 · Claude Fable 5.2（Fable 5.1 已被 AA 标为 deprecated，默认隐藏） |
 | Google | Gemini 4 Carbon（High / Medium / Low）· Gemini 4 Hydrogen（XHigh / High / Medium / Low）· Gemini 4 Neon（XHigh / High / Medium / Low）· Gemini 4 Argon（**12-15 已 shutdown**，API 自动路由 Carbon，转 deprecated 默认隐藏）· Gemini 3.8 Flash（AA 标为 deprecated，默认隐藏） |
-| DeepSeek | V4.1 Flash 1214 已服务公开 API，官方已发布 / AA 待测；主图另提供 Max 参考情景（35–45 / $0.48–$0.60，非置信区间），不排名。1017 三档和 0910 仅在历史开关开启时显示 |
+| DeepSeek | 1214 Max 在 DeepSeek 官方端点的 AA v5.0.2 实测为 **41 / $0.86**。1017 三档和 0910 仅在历史开关开启时显示 |
 | Z.ai | GLM-5.4（AA v5.0.2 Low 31 / $2.71 · High 36 / $3.30 · Max 42 / $5.08，默认 max 档）· GLM-5.3 Flash（28 / $0.58）；GLM-5.3（AA 标为 deprecated，默认隐藏） |
 | Kimi | Kimi K3.1 Pro（权重 11-04 已在 Hugging Face 开放；AA 于 11-08 前改标为开放权重；Kimi K3 在 v5 为 N/A，已移除） |
 | Xiaomi | MiMo V2.6 Pro · MiMo V2.6 Flash（AA 实测）；Pro UltraSpeed（独立服务档，非 AA 实测点） |
@@ -80,7 +80,7 @@
 | --- | --- | ---: | ---: | --- |
 | 前沿性价比 | **GPT-6.2 Sol · Medium** | 52 | $0.41 | 门槛 ≥48 下最低实测任务成本；同族 High 55 / $0.56 指数更高但贵 37% |
 | 绝对能力 | **Claude Fable 5.2 · Max** | 65 | $26.54 | 公开可用最高；次高为 **GPT-6.3 Astra Max（64 / $6.13）**，再往下是 Fable 5.2 XHigh / High（62 / $14.83、$9.08）、Gemini 4 Neon XHigh（62 / $6.44）。日常主力仍建议 Opus 5.5 |
-| 开放权重性价比 | **MiMo V2.6 Pro** | 30 | $0.26 | 兼顾能力与成本的开放权重选项；Ling 3.2 Flash 是能力更高的 33 / $0.76 选项。待测 1214 不参与推荐 |
+| 开放权重性价比 | **MiMo V2.6 Pro** | 30 | $0.26 | 兼顾能力与成本的开放权重选项；Ling 3.2 Flash 是能力更高的 33 / $0.76 选项。1214 Max 为更高能力的开放权重选项（41 / $0.86） |
 
 ## 怎么读这张图
 
@@ -133,11 +133,11 @@ Artificial Analysis 用于跨厂商能力与单任务成本的统一比较。
 **显式估算**  
 只有在“官方确认该档位存在、但当前 AA 没有对应统一测量”时才补点；UI 使用叉形空心点，并允许一键隐藏。
 
-当前默认显示 AA v5.0.2 实测和 **1 个不排名的情景参考**：1214 Max 能力 35–45、AA 口径成本 $0.48–$0.60。它不是置信区间或 AA 实测。[方法与复算](docs/deepseek-1214-calibration.md)。
+当前默认显示 AA v5.0.2 实测。1214 Max 的 **41 / $0.86** 取自 [AA 模型页](https://artificialanalysis.ai/models/deepseek-v4-1-flash)和 [DeepSeek 端点表](https://artificialanalysis.ai/models/deepseek-v4-1-flash/providers)。[此前估算及复盘](docs/deepseek-1214-calibration.md)只作历史留存。
 
 订阅侧的额度单位是不可比较的另一层：OpenAI 自 **2026-12 起**把 Plus / Pro / Business 的 ChatGPT 与 Codex 用量合并为一份**按 token 计量**的额度（Instant 聊天不计入，官方未公布各档 token 数额），Claude 为 5 小时 + 每周双限，Kimi / GLM / MiMo 为共享额度或 credits。这些都不与 AA 的美元单任务成本换算，主图只画 API 计价的任务成本。
 
-AA 现把 GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash、GLM-5.3、Fable 5.1 与 Grok 4.6 标为 deprecated，本页同步改为 `deprecated`、默认隐藏；Google 在 **12-15 完成 shutdown 的 Gemini 4 Argon** 同样转入 `deprecated`（API 已自动路由 Carbon）。GPT-6 Sol（6 点）与 DeepSeek 0910（4 点）保留为旧版历史数据，同样默认隐藏。打开「显示历史/弃用点」才显示，注记版本，不能与 v5 同图比较，也不参与 Pareto。DeepSeek 1017 High 已于 2026-11-01 获得独立 AA 实测；1017 虽有 AA v5.0.2 实测，也因官方端点已换新版而从当前榜移入历史。待测表当前只有 1 条：DeepSeek V4.1 Flash 1214（官方 12-14 上线，AA 无测量）。
+AA 现把 GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash、GLM-5.3、Fable 5.1 与 Grok 4.6 标为 deprecated，本页同步改为 `deprecated`、默认隐藏；Google 在 **12-15 完成 shutdown 的 Gemini 4 Argon** 同样转入 `deprecated`（API 已自动路由 Carbon）。GPT-6 Sol（6 点）与 DeepSeek 0910（4 点）保留为旧版历史数据，同样默认隐藏。打开「显示历史/弃用点」才显示，注记版本，不能与 v5 同图比较，也不参与 Pareto。DeepSeek 1017 High 已于 2026-11-01 获得独立 AA 实测；1017 虽有 AA v5.0.2 实测，也因官方端点已换新版而从当前榜移入历史。1214 Max 已从待测表移入主图。
 
 ## 方法论
 
@@ -154,11 +154,13 @@ v5.0.2 下满足 ≥48 的最低实测成本点是 **GPT-6.2 Sol Medium 52 / $0.
 
 ## 2026-12-15 现行模型与历史数据分层
 
-- [DeepSeek V4.1 Flash 1214](https://api-docs.deepseek.com/news/news261214/) 已上线，无 [AA 同版成绩](https://artificialanalysis.ai/providers/deepseek)，放在独立待测区，详情也显示 N/A。1017 的三个旧版实测点保留在历史开关内，其旧订阅单任务折算不再用于当前推荐。
+- [DeepSeek V4.1 Flash 1214](https://api-docs.deepseek.com/news/news261214/) 已上线；[AA 已实测 Max](https://artificialanalysis.ai/models/deepseek-v4-1-flash) 为 41 / $0.86。1017 仅保留在历史开关内；订阅结果不沿用。LiveBench 结果单列，不混入 AA。
 - [GPT-6.3 Astra Persistent](https://developers.openai.com/api/docs/models/gpt-6.3-astra) 独立于五档固定 effort，取 [AA 的 63 / $18.53](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)，不等同 Ultra，不加经验倍率。6.2 Astra 继续保留于历史开关（AA 弃用，不等于 API 停止）。
 - 纳入 [Ling 3.2 Flash](https://artificialanalysis.ai/models/ling-3-2-flash)（33 / $0.76）及 [MiniMax-M4](https://artificialanalysis.ai/providers/minimax/)（五档，Max 47 / $1.74），均为 AA v5.0.2 配对实测。开放权重推荐改为低成本的 MiMo V2.6 Pro；前沿性价比与绝对能力推荐不变。以下早前快照保留原推荐作历史记录。
 
 ## 2026-12-15 DeepSeek 升级 V4.1-Flash-1214、Gemini 4 Argon 今日 shutdown；AA 重测 GPT-6 Luna 全线任务成本（基准改 $0.20，AA v5.0.2 不变）
+
+> 较早的历史快照：1214 后续已获 AA Max 实测，以下旧状态及推荐不代表当前榜。
 
 AA Intelligence Index 仍为 **v5.0.2**，本轮**没有换版**。`current` 点由 **68 降至 66**：Gemini 4 Argon 两档（High 51 / $7.06、Medium 48 / $8.63）因官方 shutdown 转 `deprecated`（默认隐藏）；其余点里只有 GPT-6 Luna 六档的**任务成本**按 AA 新一轮重测更新，能力指数一个都没动。主图最高点仍是 Fable 5.2 Max 65，归一化分母不变。
 
