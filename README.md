@@ -72,7 +72,7 @@
 | xAI | Grok 4.7（AA v5.0.2 Low 31 / $3.72 · High 35 / $9.39 · XHigh 35 / $12.43，12-12 AA 重测任务成本）· Grok 4.6（AA 标为 deprecated，仅 XHigh 31 / $4.68 有配对实测，默认隐藏） |
 | inclusionAI | Ling 3.2 Flash（AA Default 33 / $0.76，MIT 开放权重） |
 | MiniMax | MiniMax-M4（AA 五档，Max 47 / $1.74；按托管闭源口径标注） |
-| 聚合订阅 | OpenCode Go / Go Plus · CommandCode GOAT · Ollama Pro / Max（附每模型美元额度折算） |
+| 聚合订阅 | OpenCode Go / Go Plus · CommandCode GOAT · Ollama Pro / Max（附单模型用满额度的情景折算；Go 系列额度共享） |
 
 ### 当前快照的三个锚点
 
@@ -324,11 +324,13 @@ AA 未换版，但线上把 **Gemini 4 三个档位的 Cost per Task 重新算�
 
 ## 2026-11-27 接入聚合型 Token Plan 折算 + 首屏精简
 
+> **历史快照，非当前报价。** 下方 DeepSeek 1017 的 $0.06/task 是当时用满订阅额度的情景折算，不能当作现价、实际账单或 1214 的成本。[OpenCode Go 规则](https://opencode.ai/docs/console/go/#usage-limits)：Go / Go Plus 的付费模型共用一个额度，单模型所列上限只在全月专用该模型时成立，不可相加。
+
 本轮不新增任何 AA 实测点（主图 66 个 current 点数值未动），改的是「订阅之后每个任务到底多少钱」，外加首屏与默认焦点。
 
 - **折算规则（新增，可审计）**：只折算**官方以美元标额度**的订阅，`折算成本 = AA 单任务成本 ÷ (额度 ÷ 月费)`。额度本身就是「按该模型标价能花掉多少美元」，与 AA 的 Cost per Task 同单位，换算合法。Kimi 月度共享额度、Xiaomi Credits、GLM 积分、xAI 共用周额度单位不可映射，**只列原值不折算**。所有折算值标注「推算」，不进主图纵轴结论、不参与任何推荐门槛。
-- **官方额度（11-27 核验）**：OpenCode Go $10/月，单模型月度上限 DeepSeek 1017 **$100**、GLM-5.3 **$200**、Kimi K3.1 Pro $60、MiMo Pro $15（折算 10×／20×／6×／1.5×；5 小时限 20%、周限 50%）；Go Plus $40 翻倍。CommandCode **GOAT** $10/月，DeepSeek 1017 **$100**、GLM-5.3 Flash $100（折算 10×，另有 $20/5h、$50/7d 窗口）。Ollama Pro $20 含 **$60** credits、Max $100 含 **$300**（折算 3×，且仅覆盖 Ollama 自己上架的模型）。
-- **折算结果**：DeepSeek 1017 Max 在 OpenCode Go 与 GOAT 上均为 **$0.06/task**（API $0.60 → 10×），$100 额度约 **167 次/月**；GLM-5.3 Flash 在 GOAT 上 $0.06、在 Go 上 $0.10；MiMo V2.6 Pro 折算 $0.09（Ollama）～$0.17（Go）；Kimi K3.1 Pro $0.61（Go）。
+- **官方额度（11-27 核验）**：OpenCode Go $10/月，单模型月度上限 DeepSeek 1017 **$100**、GLM-5.3 **$200**、Kimi K3.1 Pro $60、MiMo Pro $15（折算 10×／20×／6×／1.5×；5 小时限 20%、周限 50%）；Go Plus 当时为 $40/月；具体倍数按模型而异。CommandCode **GOAT** $10/月，DeepSeek 1017 **$100**、GLM-5.3 Flash $100（折算 10×，另有 $20/5h、$50/7d 窗口）。Ollama Pro $20 含 **$60** credits、Max $100 含 **$300**（折算 3×，且仅覆盖 Ollama 自己上架的模型）。
+- **当时的折算示例（仅作历史记录）**：DeepSeek 1017 Max 在 OpenCode Go 与 GOAT 上均为 **$0.06/task**（API $0.60 → 10×），$100 额度约 **167 次/月**；GLM-5.3 Flash 在 GOAT 上 $0.06、在 Go 上 $0.10；MiMo V2.6 Pro 折算 $0.09（Ollama）～$0.17（Go）；Kimi K3.1 Pro $0.61（Go）。
 - **推荐变化：开放权重性价比由 MiMo V2.6 Pro（30 / $0.26）改为 DeepSeek V4.1 Flash 1017 · Max（32 / $0.60，折算 ≈$0.06）**。理由：指数更高，且折算成本更低。绝对能力（Fable 5.2 Max 65 / $26.54）与前沿性价比（GPT-6.2 Sol Medium 52 / $0.41）不变。
 - **首屏**：hero 两段长文（524 可见字符，其中一整段是 DeepSeek 1017 说明）压成一行 `纵轴 AA 能力归一 · 横轴 AA 单任务成本 · 越靠左上越优`；DeepSeek 说明移入方法论折叠区。
 - **默认焦点**：删除图表上方的 **DeepSeek 专属版本卡**（`renderVersionCards`），DeepSeek 回到普通厂商，不再独占首屏。
