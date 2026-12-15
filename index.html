@@ -140,8 +140,8 @@
       </article>
       <article class="card">
         <div class="card-label">估算点规则</div>
-        <h3>只补齐官方存在但 AA 未测的档位</h3>
-        <p>当前仅为 DeepSeek 1214 提供一个低置信度 Max 情景参考：≈39 / ≈$0.48。能力按两项同名基准的提升估算；成本以 LiveBench 同批任务的降幅映射到旧版 AA 成本，两项均非 1214 AA 实测。图中用叉号标出，可关闭「显示估算」。</p>
+        <h3>DeepSeek 1214 Max：展示情景跨度</h3>
+        <p>能力 <strong>35–45</strong>，AA 口径单任务成本 <strong>$0.48–$0.60</strong>。这是情景跨度，不是实测或置信区间。叉号只标出中心，细线表示跨度，不参与排名；可关闭「显示估算」。</p>
       </article>
     </section>
 
@@ -204,13 +204,15 @@
         <summary><div><div class="card-label">METHODOLOGY & SOURCES</div><h2>口径、来源与不确定性</h2></div><span>展开</span></summary>
         <div class="method-body">
           <h3>统一能力口径</h3>
-          <p>能力优先采用 Artificial Analysis Intelligence Index v5.0.2：同一套跨厂商评测。图中“综合能力”仅做线性归一：<code>AA Index / 当前图内最高点 × 100</code>，当前为 Claude Fable 5.2 Max 65，代码按 <code>Math.max</code> 动态计算。没有把厂商自报 benchmark 混进纵轴。</p>
+          <p>能力优先采用 Artificial Analysis Intelligence Index v5.0.2：同一套跨厂商评测。图中“综合能力”仅做线性归一：<code>AA Index / 当前图内最高点 × 100</code>，当前为 Claude Fable 5.2 Max 65，代码按 <code>Math.max</code> 动态计算。实测纵轴不混入厂商自报。独立标注的情景参考不参与归一化基准。</p>
           <h3>统一消耗口径</h3>
           <p>跨厂商无法直接比较 ChatGPT Work allowance、Claude session cap、Kimi credits 等内部额度。因此主图采用 AA 的 <em>Cost per Intelligence Index Task</em>：它把输入、缓存、reasoning 与回答 token 按各 benchmark 权重汇总，更适合跨厂商。倍率以 GPT‑6 Luna Max 的 $0.20/task 为基准；启用长任务修正时基准也同步乘 Max 系数，因此仍严格等于 1×。</p>
           <h3>Plan 折算（推算）</h3>
           <p>只对<b>官方以美元标额度</b>的订阅折算：<code>折算成本 = AA 单任务成本 ÷ (额度 ÷ 月费)</code>。OpenCode Go、CommandCode GOAT、Ollama Pro/Max 属此类。<a href="https://opencode.ai/docs/console/go/#usage-limits">OpenCode Go / Go Plus</a> 的付费模型共用一个额度；表中各模型上限只在全月额度全部用于该模型时成立，不可相加。折算是假设用满该档额度，不是实际账单。Kimi 月度共享额度、Xiaomi Credits、GLM 积分、xAI 共用周额度单位不可映射，只列原值。折算值标「推算」，永不与 AA 实测混排，也不参与任何推荐门槛。</p>
           <h3>估算策略</h3>
-          <p>参考估算仅用于定位，不参与推荐、Pareto、归一化基准、实测数量或订阅折算。<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">官方同表</a>的两项增幅按 <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">AA 方法</a>的 10% / 15% 权重映射（其余 75% 不变，测试设置不同），32 + 0.10×21.9 + 0.15×35.2 ≈ 39。<a href="https://livebench.ai/?trk=article-ssr-frontend-pulse_little-text-block">LiveBench</a> 的总分和 Agentic 提高，设计分略降，不混入 AA。同批 466 题的 <a href="https://livebench.ai/data/20261106/cost.csv">LiveBench 原始成本</a>显示两版 Max 的总支出约降 20%；若比例能迁移到 AA，旧版 $0.60×0.80≈$0.48，实际新版 AA 成本未知。</p>
+          <p>AA 尚无 1214 实测。以 <a href="https://livebench.ai/data/20261106/table.csv">LiveBench 原始分数</a>和 11 个可识别版本的 AA 高档数据作线性参照：保留 1017 的历史偏差得到 35.4，直接横向拟合得到 44.5；逐个留出复测的平均绝对误差为 5.0，最大为 10.5。档位与工具设置不保证一致。<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek 官方</a>的两个终端测试按 <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">AA 权重</a>映射，得到第三种情景 39.5；未覆盖的 75% 不能当成已经测过。35–45 只是这些情景约取整的跨度，不是置信区间，也不决定与 Kimi 的总分高低。</p>
+          <p>LiveBench 独立横评（总分 / 编码 / 长 Agent / 浏览器）：1214 <b>72.6 / 81.1 / 45.8 / 70.8</b>；Kimi K3.1 Pro 68.7 / 67.8 / 38.7 / 75.9；MiniMax M4 73.0 / 79.3 / 50.9 / 68.5；GPT-6.3 Astra 85.0 / 89.1 / 74.4 / 96.6。DeepSeek 的 OSWorld 83.3 是 82 题离线子集，不用于横向校准。</p>
+          <p><a href="https://livebench.ai/data/20261106/cost.csv">LiveBench 同批 466 题成本</a>：1214 平均每次 $0.109，1017 $0.137，Kimi $0.737。若两代约 20% 的降幅能迁移到旧版 AA $0.60 锚点，得到 $0.48；不迁移则为 $0.60。这不是 API 单价、AA 实测或订阅折算。估算不参与实测数量、推荐或 Pareto。</p>
           <div id="sources" class="sources"></div>
         </div>
       </details>
