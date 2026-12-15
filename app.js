@@ -1,7 +1,7 @@
 /* global Chart, MODEL_DATA */
 (() => {
   const D = window.MODEL_DATA;
-  const leader = Math.max(...D.models.map(d => d.intelligence));
+  const leader = Math.max(...D.models.filter(d => d.measured && d.status === "current").map(d => d.intelligence));
   const baselineRaw = D.baseline.costPerTask;
   const state = {
     providers: new Set(Object.keys(D.providerColors)),
@@ -82,6 +82,7 @@
     return limit ? limit / offer.monthly : null;
   }
   function planPoints(d) {
+    if (!d.measured) return [];
     return (D.planOffers || []).map(offer => {
       const factor = planFactor(offer, d);
       if (!factor) return null;
@@ -100,9 +101,10 @@
       return;
     }
     const pending = d.status === "pending";
+    const approx = !d.measured && !pending ? "≈" : "";
     const dataTag = pending ? '<span class="tag est">当前版 · 待 AA 实测</span>' : d.measured
       ? '<span class="tag">第三方统一实测</span>'
-      : '<span class="tag est">估算 / 插值</span>';
+      : '<span class="tag est">参考估算 · 待 AA 实测</span>';
     const statusTag = d.status === "deprecated" ? '<span class="tag dep">已弃用</span>' : d.status === "historical" ? '<span class="tag dep">历史版本</span>' : '';
     const note = d.estimateNote
       || (d.measured ? '能力与单任务成本采用 Artificial Analysis 当前统一实测口径。' : '该点为官方存在档位的估算值，不作为最高能力结论依据。');
@@ -112,10 +114,10 @@
         <h3>${d.family}${d.effort ? " · " + effortLabel[d.effort] : ""}</h3>${d.modelId ? `<small class="model-id">${d.modelId}</small>` : ""}
         <p>${d.provider} ${dataTag} ${statusTag}</p>
       </div>
-      <div class="detail-metric"><span>AA Intelligence</span><b>${pending ? 'N/A' : d.intelligence}</b></div>
-      <div class="detail-metric"><span>综合能力</span><b>${pending ? 'N/A' : normalized(d).toFixed(1)}</b></div>
-      <div class="detail-metric"><span>AA 单任务成本</span><b>${pending ? 'N/A' : d.cost.toFixed(d.cost < 0.01 ? 4 : 2)}</b></div>
-      <div class="detail-metric"><span>调整后消耗倍率</span><b>${pending ? 'N/A' : ratio(d).toFixed(2) + '×'}</b></div>
+      <div class="detail-metric"><span>${approx ? "能力指数参考" : "AA Intelligence"}</span><b>${pending ? 'N/A' : approx + d.intelligence}</b></div>
+      <div class="detail-metric"><span>综合能力</span><b>${pending ? 'N/A' : approx + normalized(d).toFixed(1)}</b></div>
+      <div class="detail-metric"><span>${approx ? "单任务成本参考" : "AA 单任务成本"}</span><b>${pending ? 'N/A' : approx + '$' + d.cost.toFixed(d.cost < 0.01 ? 4 : 2)}</b></div>
+      <div class="detail-metric"><span>调整后消耗倍率</span><b>${pending ? 'N/A' : approx + ratio(d).toFixed(2) + '×'}</b></div>
       <div class="detail-note">${note}${planNote(d)}</div>
     `;
   }
@@ -392,7 +394,7 @@
       button.style.setProperty("--provider-color",D.providerColors[p.d.provider]);
       button.innerHTML='<span class="orbit-number" aria-hidden="true">'+(i+1)+'</span>'+
         '<span class="orbit-choice-text"><strong>'+p.d.family+'</strong><small>'+
-        p.d.provider+' · '+effortLabel[p.d.effort]+' · '+ratio(p.d).toFixed(2)+'× Luna</small></span>';
+        p.d.provider+' · '+effortLabel[p.d.effort]+' · '+(p.d.measured ? '' : '参考估算 · ≈')+ratio(p.d).toFixed(2)+'× Luna</small></span>';
       button.setAttribute("aria-label",(i+1)+" 号：查看 "+p.d.family+" "+effortLabel[p.d.effort]+" 的详情");
       if(positions){
         button.style.left=group.anchor.x+"px";button.style.top=group.anchor.y+"px";
@@ -448,10 +450,10 @@
       return {
         label: family, _raw: arr, data: arr.map(d=>({x:xValue(d),y:yValue(d),raw:d})),
         parsing:false, showLine:false, borderWidth: arr.map(d=>d.measured?1.5:2.2),
-        borderColor: arr.map(d=>d.measured?color:(document.documentElement.dataset.theme === 'light'?'#5c6b85':'#d8dde6')),
+        borderColor: arr.map(d=>d.measured?color:(document.documentElement.dataset.theme === 'light'?'#90550f':'#efc577')),
         backgroundColor: arr.map(d=>d.measured?`${color}d9`:'rgba(0,0,0,0)'),
         pointStyle: arr.map(d=>d.measured?st.pointStyle:'crossRot'),
-        pointRadius: arr.map(d=>d.effort==='max'?7:d.effort==='xhigh'?6.5:6),
+        pointRadius: arr.map(d=>!d.measured?8:d.effort==='max'?7:d.effort==='xhigh'?6.5:6),
         pointHoverRadius: 9,
         pointHitRadius: 10
       };
@@ -505,7 +507,10 @@
 
   function renderChart() {
     closeOrbit();
-    const points = visibleModels(); q('pointCount').textContent=`${points.length} points`;
+    const points = visibleModels();
+    const measured = points.filter(d => d.measured).length;
+    const estimates = points.length - measured;
+    q('pointCount').textContent = `${measured} 实测${estimates ? ' · ' + estimates + ' 估算' : ''}`;
     const data={datasets:buildDatasets(points)};
     if(chart){chart.data=data;chart.options=chartOptions();chart.update();return;}
     chart=new Chart(q('modelChart'),{type:'scatter',data,options:chartOptions(),plugins:[]});
@@ -522,6 +527,7 @@
     const pending = visiblePending();
     pendingTable.hidden = !pending.length;
     const arr=[...visibleModels()].sort((a,b)=>{
+      if (a.measured !== b.measured) return Number(a.measured) - Number(b.measured);
       const av=sortValue(a,state.sort.key),bv=sortValue(b,state.sort.key);
       return typeof av==='number'?(av-bv)*state.sort.dir:String(av).localeCompare(String(bv))*state.sort.dir;
     });
@@ -541,13 +547,15 @@
     });
     arr.forEach(d=>{
       const tr=document.createElement('tr');
-      tr.tabIndex=0; tr.setAttribute('role','button'); tr.setAttribute('aria-label',`查看 ${d.family} ${effortLabel[d.effort]} 的详情`);
+      const approx = d.measured ? "" : "≈";
+      tr.tabIndex=0; tr.setAttribute('role','button'); tr.setAttribute('aria-label',`查看 ${d.family} ${effortLabel[d.effort]} ${d.measured ? '的详情' : '参考估算'}`);
+      if (!d.measured) tr.className = "unbenchmarked-row";
       tr.addEventListener('click',()=>pickModel(d));
       tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickModel(d);}});
       tr.innerHTML=`<td><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${D.providerColors[d.provider]};margin-right:5px"></i>${d.provider}</span></td>
       <td>${d.family}${d.status==='deprecated'?' <span class="tag dep">deprecated</span>':d.status==='historical'?' <span class="tag dep">历史 AA</span>':''}</td><td>${effortLabel[d.effort]}</td>
-      <td class="num">${d.intelligence}</td><td class="num">${normalized(d).toFixed(1)}</td><td class="num">$${d.cost.toFixed(d.cost<.01?4:2)}</td><td class="num">${ratio(d).toFixed(2)}×</td>
-      <td>${d.measured?'<span class="tag">实测</span>':'<span class="tag est" title="'+(d.estimateNote||'')+'">估算</span>'}</td>`;
+      <td class="num">${approx}${d.intelligence}</td><td class="num">${approx}${normalized(d).toFixed(1)}</td><td class="num">${approx}$${d.cost.toFixed(d.cost<.01?4:2)}</td><td class="num">${approx}${ratio(d).toFixed(2)}×</td>
+      <td>${d.measured?'<span class="tag">实测</span>':'<span class="tag est" title="'+(d.estimateNote||'')+'">参考估算 · 不排名</span>'}</td>`;
       tbody.appendChild(tr);
     });
   }

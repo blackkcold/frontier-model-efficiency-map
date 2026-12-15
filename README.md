@@ -65,7 +65,7 @@
 | OpenAI | GPT-6 Luna · GPT-6.1 Terra · GPT-6.3 Astra（五档固定推理 + 独立 Persistent 模式）· GPT-6.2 Sol · GPT-6.2 Astra / GPT-6.1 Sol / GPT-6 Astra / GPT-6 Sol（AA 标为 deprecated，默认隐藏） |
 | Anthropic | Claude Haiku 5.5 · Claude Sonnet 5.5 · Claude Opus 5.5 · Claude Fable 5.2（Fable 5.1 已被 AA 标为 deprecated，默认隐藏） |
 | Google | Gemini 4 Carbon（High / Medium / Low）· Gemini 4 Hydrogen（XHigh / High / Medium / Low）· Gemini 4 Neon（XHigh / High / Medium / Low）· Gemini 4 Argon（**12-15 已 shutdown**，API 自动路由 Carbon，转 deprecated 默认隐藏）· Gemini 3.8 Flash（AA 标为 deprecated，默认隐藏） |
-| DeepSeek | V4.1 Flash 1214 已服务公开 API，暂无同版 AA 数据，列入待测；1017 三档和 0910 仅在历史开关开启时显示 |
+| DeepSeek | V4.1 Flash 1214 已服务公开 API，官方已发布 / AA 待测；主图另提供 Max 参考情景（≈32 / ≈$0.60），不排名。1017 三档和 0910 仅在历史开关开启时显示 |
 | Z.ai | GLM-5.4（AA v5.0.2 Low 31 / $2.71 · High 36 / $3.30 · Max 42 / $5.08，默认 max 档）· GLM-5.3 Flash（28 / $0.58）；GLM-5.3（AA 标为 deprecated，默认隐藏） |
 | Kimi | Kimi K3.1 Pro（权重 11-04 已在 Hugging Face 开放；AA 于 11-08 前改标为开放权重；Kimi K3 在 v5 为 N/A，已移除） |
 | Xiaomi | MiMo V2.6 Pro · MiMo V2.6 Flash（AA 实测）；Pro UltraSpeed（独立服务档，非 AA 实测点） |
@@ -133,7 +133,7 @@ Artificial Analysis 用于跨厂商能力与单任务成本的统一比较。
 **显式估算**  
 只有在“官方确认该档位存在、但当前 AA 没有对应统一测量”时才补点；UI 使用叉形空心点，并允许一键隐藏。
 
-本轮所有 `current` 点都是 AA v5.0.2 实测，**没有保留任何估算点**；缺档直接不画。
+当前默认显示 AA v5.0.2 实测和 **1 个独立标注的参考估算**：1214 Max 情景 ≈32 / ≈$0.60。以 [AA 的 1017 Max 实测](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017) 为锚；[官方 token 单价未变](https://api-docs.deepseek.com/quick_start/pricing/)，且 [Max 为可选档，默认 High](https://api-docs.deepseek.com/guides/thinking_mode/)。情景假设任务 token 数及构成、能力不变，不采用厂商自测推算提升。真实新版结果仍未知；该估算不参与排名、推荐、Pareto、归一化基准、实测数量或 Plan 折算，可关闭「显示估算」。
 
 订阅侧的额度单位是不可比较的另一层：OpenAI 自 **2026-12 起**把 Plus / Pro / Business 的 ChatGPT 与 Codex 用量合并为一份**按 token 计量**的额度（Instant 聊天不计入，官方未公布各档 token 数额），Claude 为 5 小时 + 每周双限，Kimi / GLM / MiMo 为共享额度或 credits。这些都不与 AA 的美元单任务成本换算，主图只画 API 计价的任务成本。
 

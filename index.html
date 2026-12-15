@@ -46,7 +46,7 @@
       </div>
       <p>纵轴 AA 能力归一 · 横轴 AA 单任务成本（GPT‑6 Luna Max = 1×）· 越靠左上越优</p>
       <div class="hero-badges">
-        <span id="providerCount">— providers</span><span id="pointCount">— points</span><span>AA v5.0.2</span><span>v5 measured only · historical hidden</span>
+        <span id="providerCount">— providers</span><span id="pointCount">— points</span><span>AA v5.0.2</span><span>实测与估算分列 · 历史默认隐藏</span>
       </div>
     </header>
 
@@ -124,7 +124,7 @@
         </div>
         <div class="provider-legend-pills" id="providerFilters" aria-label="选择要显示的厂商"></div>
       </div>
-      <div class="legend-note"><span class="dot measured"></span>第三方统一实测（AA） <span class="dot estimated"></span>估算 / 插值点 <span class="rule"></span>Pareto 前沿 · 精准触点展开；按原始点位方位分布，同编号连线对应模型；点击名称固定详情</div>
+      <div class="legend-note"><span class="dot measured"></span>第三方统一实测（AA） <span class="estimate-mark" aria-hidden="true">×</span> 参考估算（不排名） <span class="rule"></span>Pareto 前沿 · 精准触点展开；按原始点位方位分布，同编号连线对应模型；点击名称固定详情</div>
     </section>
 
     <section class="cards insight-grid">
@@ -141,14 +141,14 @@
       <article class="card">
         <div class="card-label">估算点规则</div>
         <h3>只补齐官方存在但 AA 未测的档位</h3>
-        <p>DeepSeek / GLM / Kimi / Gemini 的部分 reasoning 档位缺少当前 AA 成本数据时，使用官方档位与 token budget + 已测端点插值；图中始终以叉形空心点标出，可一键隐藏。</p>
+        <p>当前仅为 DeepSeek 1214 提供一个低置信度 Max 情景参考：≈32 / ≈$0.60，按 1017 Max 与官方未变的 token 单价保守估计，不是 AA 实测。图中用叉号标出，可关闭「显示估算」。</p>
       </article>
     </section>
 
     <section class="card table-card" id="pendingSection" hidden aria-labelledby="pendingTitle">
       <div class="section-heading">
-        <div><div class="card-label">UNRANKED</div><h2 id="pendingTitle">已发布 · 待实测</h2></div>
-        <div class="table-hint">没有同版 AA 指数与成本的模型不参与排名。</div>
+        <div><div class="card-label">UNRANKED</div><h2 id="pendingTitle">官方已发布 · AA 待测</h2></div>
+        <div class="table-hint">此处仅列官方发布状态；参考估算在主表单独显示，不会填进这里的 AA 数据。</div>
       </div>
       <div class="table-scroll"><table>
         <thead><tr><th>Provider</th><th>Model</th><th>Effort</th><th>AA Index</th><th>综合能力</th><th>AA Task Cost</th><th>消耗倍率</th><th>数据状态</th></tr></thead>
@@ -159,7 +159,7 @@
     <section class="card table-card">
       <div class="section-heading">
         <div><div class="card-label">RANKING</div><h2>当前筛选结果</h2></div>
-        <div class="table-hint">仅同版 AA 实测参与排名。已被替换或弃用的版本默认隐藏。</div>
+        <div class="table-hint">参考估算以 ≈ 标出，不参与排序；仅同版 AA 实测参与排名。历史版本默认隐藏。</div>
       </div>
       <div class="table-scroll"><table id="modelTable">
         <thead><tr>
@@ -184,7 +184,7 @@
       <p class="disclaimer"><strong>OpenAI GPT-6.3 Astra（2026-12-11）：</strong>新旗舰 <code>gpt-6.3-astra</code> 接替 GPT-6.2 Astra，<b>API 单价不变</b>（$8/M 输入、$0.40/M 缓存输入、$40/M 输出），Fast 模式 $16/$80；输入超 272K tokens 时整请求按 $16/$60 计；1.05M 上下文、128K 最大输出。reasoning 档位 low / medium / high / xhigh / max（默认 medium），另有按时间预算推进的 persistent 模式（官方建议此时不传 effort）。AA v5.0.2 六档实测：low <strong>43 / $0.39</strong>、medium <strong>57 / $1.01</strong>、high <strong>61 / $1.95</strong>、xhigh <strong>62 / $2.74</strong>、max <strong>64 / $6.13</strong>、persistent <strong>63 / $18.53</strong>；五档固定推理与独立的 Persistent 均可筛选；后者不是 Ultra，不加长任务经验倍率。ChatGPT Plus / Pro / Business 的 Astra 用量为 GPT-6.2 时代的 <b>3 倍</b>。AA 已把 GPT-6.2 Astra 标为 deprecated，但其 API 条目仍 Active。<a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">官方公告</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">模型页</a> · <a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">AA Astra 6.3</a>。</p>
       <p class="disclaimer"><strong>Z.ai GLM-5.4（11-23 发布，12-02 起按量 API 开放，12-05 获 AA 实测）：</strong>Z.ai 首个 <b>Loop Transformer</b> 旗舰，基座约 750B 参数（官方称达到 2T–3T 参数级智能），28 层共享权重循环两轮；1M 上下文、128K 最大输出、原生视觉；已面向全部 <b>GLM Coding Plan</b> 档位开放，周额度为 GLM-5.3 的 <b>1.5×</b>；按量单价 <b>$1.4/M 输入、$0.26/M 缓存命中、$4.4/M 输出</b>，<code>reasoning_effort</code> 支持 low / high / max（默认 max）。<b>AA v5.0.2 已给出实测：Max 42 / $5.08</b>（12-05 首次出现），12-08 补齐 Low <b>31 / $2.71</b> 与 High <b>36 / $3.30</b>，三档均入主图、不插值——同价位下比 GLM-5.3 Max（32 / $5.01）高 10 分。<b>AA 已把 GLM-5.3 标为 deprecated</b>（官方仍以同价售卖、AA 改为每 18 小时重测），本页两档随之改为 deprecated 并默认隐藏。AA 将 GLM-5.4 标为 proprietary，权重尚未发布。<a href="https://docs.z.ai/guides/llm/glm-5.4" target="_blank" rel="noopener noreferrer">官方文档</a> · <a href="https://docs.z.ai/guides/overview/pricing" target="_blank" rel="noopener noreferrer">官方定价</a> · <a href="https://artificialanalysis.ai/models/glm-5-4" target="_blank" rel="noopener noreferrer">AA GLM-5.4</a> · <a href="https://docs.bigmodel.cn/cn/coding-plan/overview" target="_blank" rel="noopener noreferrer">Coding Plan 额度</a>。</p>
       <p class="disclaimer"><strong>Xiaomi MiMo V2.6（9/22 发布）：</strong>主图按 AA v5 更新 Pro 与 Flash（分别为 30 / $0.26、27 / $0.13）；v4.3.2 的 46 / 38 已不再使用。Pro UltraSpeed 输出速度最高 20 倍，但海外 API 价格为普通 Pro 的 10 倍，缺少独立 AA 实测，不作为第三个能力点。Token Plan 方面，官方 11-19 起 Pro / Max 两档限时支持 UltraSpeed（Lite / Standard 不含），其 token 抵扣为普通 Pro 的 10×。官方海外实时 API（每百万 tokens）：Pro 输入 $0.435 / 输出 $0.87；Flash $0.14 / $0.28；UltraSpeed $4.35 / $8.70。Token Plan 与按量 API 余额互不通用，原 V2.5-Pro / V2.5 将于 10/21 停用。<a href="https://mimo.mi.com/docs/pricing" target="_blank" rel="noopener noreferrer">官方 API 定价</a> · <a href="https://mimo.mi.com/docs/en-US/updates/model" target="_blank" rel="noopener noreferrer">模型发布</a>。</p>
-      <p class="disclaimer"><strong>DeepSeek 12/14：</strong><code>deepseek-flash</code> 已切换至 V4.1 Flash 1214，调用名和 token 单价不变。1214 尚无同版 AA 配对实测；1017 只保留为历史，订阅任务成本不沿用。</p>
+      <p class="disclaimer"><strong>DeepSeek 12/14：</strong><code>deepseek-flash</code> 已切换至 V4.1 Flash 1214，调用名和 token 单价不变。1214 尚无同版 AA 配对实测；主图的 Max 情景参考不表示新版实测成本。1017 仍只保留为历史，订阅任务成本不沿用。</p>
       <p class="disclaimer"><strong>OpenAI Ultrafast 政策（10/8 起，11/17 扩容）：</strong>GPT-6.1 Sol 于 10/8 新增 Ultrafast；GPT-6.2 Astra / Sol 于 11/17 支持 Ultrafast（最高约 4.5× 速度）。自助 Pro 档的开放范围：Pro 200 起含 <b>GPT-6.2 Sol Ultrafast，仅限 Codex</b>；Pro 500 含 GPT-6.2 两档与 GPT-6 Astra / GPT-6.1 Sol。内含用量按 6×（GPT-6.2）或 8×（旧档）计，credits/PAYG 对 GPT-6.2 为 3×（2027-02-28 前）、之后 6×；Pro 100 与买 credits 均不解锁。API 侧：GPT-6.1 Sol Ultrafast $12/$60、GPT-6 Astra $60/$300；GPT-6.2 两档 2027-02-28 前为 Standard 的 3×、之后 6×。此为速度与计费模式，不是新模型或独立 AA 实测点。<a href="https://learn.chatgpt.com/docs/pricing" target="_blank" rel="noopener noreferrer">官方 Speed 倍率表</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/speed" target="_blank" rel="noopener noreferrer">Ultrafast 适用范围</a> · <a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" target="_blank" rel="noopener noreferrer">Pro 档位说明</a>。</p>
       <p class="disclaimer"><strong>Gemini 4 Carbon（11/10 正式可用）：</strong>Google 把 <code>gemini-4-carbon</code> 从 selected-users 转为对所有付费开发者与企业开放（AI Studio 可直接调用），并同步向全部 AI Ultra 订户在 Antigravity、Gemini App 与 Search AI Mode 开放；官方未列出 AI Pro 的 Carbon 权益。引导价与 Argon 相同：$2/M 输入、$10/M 输出<b>已于 11/30 结束</b>，<b>12/1 起正式按 $4/$20 计费</b>，隐式缓存 $0.10 → $0.20，不支持显式缓存；1M 上下文，默认 thinking 为 medium，无免费层。AA v5.0.2 实测（按 $4/$20 计）：High <strong>60 / $7.76</strong>、Medium <strong>58 / $6.59</strong>、Low <strong>54 / $7.19</strong>；三条均入主图，不做插值（High 的成本 AA 曾在 $5.48 与 $7.76 之间反复，本轮取当前值）。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/" target="_blank" rel="noopener noreferrer">Google 官方公告</a> · <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener noreferrer">Gemini API 定价</a> · <a href="https://artificialanalysis.ai/models/gemini-4-carbon" target="_blank" rel="noopener noreferrer">AA Carbon</a>。</p>
 <p class="disclaimer"><strong>Gemini 4 Neon（11/18 发布）：</strong>Google 于 2026-11-18 正式发布 <code>gemini-4-neon</code>，取代 Argon 在 Gemini App 中对 Pro/Ultra 订户的访问位置；API $3/M 输入、$15/M 输出，无免费层；1M 上下文；推理模型，默认 effort 为 high。AA v5.0.2 实测：XHigh <strong>62 / $6.44</strong>、High <strong>60 / $3.74</strong>、Medium <strong>55 / $1.90</strong>、Low <strong>44 / $0.88</strong>（Low 成本 11-27 被 AA 重测，原 $0.75），四档均入主图。XHigh 是 v5.0.2 中 Google 最高指数点，但 12-11 起已落后于 GPT-6.3 Astra Max 的 64，仍仅次于 Fable 5.2 Max 的 65。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener noreferrer">Google 官方公告</a> · <a href="https://artificialanalysis.ai/models/gemini-4-neon" target="_blank" rel="noopener noreferrer">AA Neon</a>。</p>
@@ -210,7 +210,7 @@
           <h3>Plan 折算（推算）</h3>
           <p>只对<b>官方以美元标额度</b>的订阅折算：<code>折算成本 = AA 单任务成本 ÷ (额度 ÷ 月费)</code>。OpenCode Go、CommandCode GOAT、Ollama Pro/Max 属此类；Kimi 月度共享额度、Xiaomi Credits、GLM 积分、xAI 共用周额度单位不可映射，只列原值。折算值标「推算」，永不与 AA 实测混排，也不参与任何推荐门槛。</p>
           <h3>估算策略</h3>
-          <p>只有当厂商官方确认某 reasoning 档位存在、但 AA 还没有当前统一成本测量时才插值。估算点不参与“最高能力”结论，并在 UI 中用叉形空心点与“估算”标签标识。v5 整表刷新后，当前没有需要保留的估算点；缺档直接不画。</p>
+          <p>参考估算仅用于定位，不参与推荐、Pareto、归一化基准、实测数量或订阅折算。1214 点假设与 1017 Max 的能力、任务 token 数及构成相同，不使用厂商自测推算分数提升。新版实测值仍未知。</p>
           <div id="sources" class="sources"></div>
         </div>
       </details>

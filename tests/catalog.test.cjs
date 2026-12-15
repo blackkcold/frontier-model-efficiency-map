@@ -6,14 +6,25 @@ const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(require.resolve('../data.js'), 'utf8'), context);
 const D = context.window.MODEL_DATA;
 
-test('an unbenchmarked model is not a ranked data point', () => {
+test('1214 has one unranked scenario and a separate pending release record', () => {
   const pending = D.unbenchmarkedModels.find(d => d.modelId === 'deepseek-flash');
   assert.match(pending.family, /1214/);
   assert.equal(pending.status, 'pending');
   assert.equal(pending.intelligence, null);
   assert.equal(pending.cost, null);
   assert.equal(pending.measured, false);
-  assert.ok(!D.models.some(d => d.family === pending.family || d.modelId === pending.modelId));
+
+  const estimates = D.models.filter(d => d.family === pending.family || d.modelId === pending.modelId);
+  assert.equal(estimates.length, 1);
+  const [estimate] = estimates;
+  assert.equal(estimate.effort, 'max');
+  assert.equal(estimate.benchmarkStatus, 'estimate');
+  assert.equal(estimate.measured, false);
+  assert.equal(estimate.featured, undefined);
+  assert.ok(D.planOffers.every(p => !(estimate.family in (p.limits || {})) && !(estimate.family in (p.served || {}))));
+  const anchor = D.models.find(d => /1017/.test(d.family) && d.effort === 'max');
+  assert.equal(estimate.intelligence, anchor.intelligence);
+  assert.equal(estimate.cost, anchor.cost);
 });
 test('1017 is historical and not recommended from subscription-cost carryovers', () => {
   const archived = D.models.filter(d => /1017/.test(d.family));
