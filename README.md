@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Data snapshot: <strong>2026-12-15</strong> · 10 providers · AA v5.0.2 · No tracking
+  Data snapshot: <strong>2026-12-18</strong> · 10 providers · AA v5.0.2 · No tracking
 </p>
 
 ---
@@ -135,7 +135,7 @@ Artificial Analysis 用于跨厂商能力与单任务成本的统一比较。
 
 当前默认显示 AA v5.0.2 实测。1214 Max 的 **41 / $0.86** 取自 [AA 模型页](https://artificialanalysis.ai/models/deepseek-v4-1-flash)和 [DeepSeek 端点表](https://artificialanalysis.ai/models/deepseek-v4-1-flash/providers)。[此前估算及复盘](docs/deepseek-1214-calibration.md)只作历史留存。
 
-订阅侧的额度单位是不可比较的另一层：OpenAI 自 **2026-12 起**把 Plus / Pro / Business 的 ChatGPT 与 Codex 用量合并为一份**按 token 计量**的额度（Instant 聊天不计入，官方未公布各档 token 数额），Claude 为 5 小时 + 每周双限，Kimi / GLM / MiMo 为共享额度或 credits。这些都不与 AA 的美元单任务成本换算，主图只画 API 计价的任务成本。
+订阅侧的额度单位是不可比较的另一层：OpenAI 自 **2026-12-14** 起把 Plus / Pro / Business 的 ChatGPT 与 Codex 用量合并为一份**按 token 计量**的额度（Instant 文本聊天不限量、不计入；Plus 与 Business Standard 受 5 小时 + 每周双窗口，Pro 与 Business Premium 只有每周窗口；官方未公布各档 token 数额），Claude 为 5 小时 + 每周双限，Kimi / GLM / MiMo 为共享额度或 credits。这些都不与 AA 的美元单任务成本换算，主图只画 API 计价的任务成本。
 
 AA 现把 GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash、GLM-5.3、Fable 5.1 与 Grok 4.6 标为 deprecated，本页同步改为 `deprecated`、默认隐藏；Google 在 **12-15 完成 shutdown 的 Gemini 4 Argon** 同样转入 `deprecated`（API 已自动路由 Carbon）。GPT-6 Sol（6 点）与 DeepSeek 0910（4 点）保留为旧版历史数据，同样默认隐藏。打开「显示历史/弃用点」才显示，注记版本，不能与 v5 同图比较，也不参与 Pareto。DeepSeek 1017 High 已于 2026-11-01 获得独立 AA 实测；1017 虽有 AA v5.0.2 实测，也因官方端点已换新版而从当前榜移入历史。1214 Max 已从待测表移入主图。
 
@@ -151,6 +151,17 @@ AA 现把 GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash、GLM-5.3、Fable 5.1 与
 v5.0.2 下满足 ≥48 的最低实测成本点是 **GPT-6.2 Sol Medium 52 / $0.41**（同族 High 55 / $0.56 指数更高但贵 37%）。11-20 至 11-24 的页面曾把 Sol Medium 的 53 写成“低于门槛”，与固定门槛矛盾，本轮按既定规则更正。绝对能力现为公开可用的 **Fable 5.2 Max 65 / $26.54**。
 
 这让推荐更接近“这个模型能不能完成目标任务，以及完成它要消耗多少资源”。
+
+## 2026-12-18 OpenAI 合并 Chat 与 Work，ChatGPT 与 Codex 共用的按 token 额度 12-14 正式生效（AA v5.0.2 不变，模型行零改动）
+
+AA Intelligence Index 仍为 **v5.0.2**，`current` 点维持 **71 个**，能力与任务成本本轮**一个都没动**；改动仅限 `updated` 日期、OpenAI 四条 Plan 注记、页面与 README 文案。
+
+- **官方（OpenAI，2026-12-14 起分批推出，Plus / Pro / Business，Enterprise 为 beta；ChatGPT 发布说明 + 帮助中心《Bringing Chat and Work together in ChatGPT》）**：Chat 与 Work 两个标签合并为一个会话。统一体验中 **ChatGPT 与 Codex 共用一份按 token 计量的额度**：Instant 文本聊天不限量（额度用尽后仍可继续 Instant，搜索、读上传文件、Python 也不计入），Voice、图像、深度研究与更高推理计入；**Plus 与 Business Standard 同时受 5 小时 + 每周两个窗口约束，Pro 与 Business Premium 只有每周窗口**；官方未公布 token 数额，并说明 Usage 的百分比不等于固定张数或次数。默认滑块：Plus 含 GPT-6.2 Sol（Instant/Medium/High）与 GPT-6.3 Astra（Light/Medium），Pro 多一档 Astra **Pro**（在 Codex 中称 Ultra）。dot（Agent）自身任务不扣这份额度，除非它启动 ChatGPT / Codex 任务。默认 GPT-6.2 Sol 不支持 Fast / Ultrafast，要用需在「旧模型」里选 **GPT-6.2 Sol Work**；GPT-6.3 Astra 支持 Fast、不支持 Ultrafast。
+- **为什么算实质变化**：11-29 只记录了「自 12 月起共用按 token 计量的额度、未公布生效日」；本次官方把生效日（12-14）、两个窗口的档位差异与 Instant 不限量写进产品文档，属于影响额度与使用范围的 Plan 政策落地，因此同步 OpenAI 四条 Plan 注记、首屏 Plus 卡与套餐政策注脚。**价格未变**：Plus $20 / Pro 100 $100 / Pro 200 $200 / Pro 500 $500，API 价目未变。
+- **推荐变化：无。** 绝对能力仍 **Claude Fable 5.2 · Max 65 / $26.54**；前沿性价比仍 **GPT-6.2 Sol · Medium 52 / $0.41**；开放权重性价比仍 **MiMo V2.6 Pro 30 / $0.26**（指数最高仍是 Kimi K3.1 Pro 47 / $3.68）。Plan 推荐（ChatGPT Pro 100、Claude Max、GLM Coding Lite、Kimi Plus）不变——共用额度改变的是额度计量方式与使用体验，不是 API 任务成本或取点门槛。
+- **观察项（AA 12-17 新模型，不在 10 厂覆盖内）**：AA v5.0.2 收录 **Mistral 5 Flash**（Max **40 / $0.83**，开放权重，$0.21/$0.60，1M 上下文，1 个 effort 档）与 **Mistral 5 Nano**（36 / $0.48）。Mistral 不在当前覆盖的 10 家厂商里，扩厂需用户决定；本轮不建点、不进待测表。它也不改任何锚点：开放权重最高指数仍是 Kimi K3.1 Pro 47，最低成本仍是 MiMo V2.6 Pro $0.26，Mistral 5 Flash 落在 1214 Max（41 / $0.86）附近。
+- **同日核验的无变化项**：AA 未换版（方法页标题仍 v5.0.2；12-15~12-17 changelog 只有 provider 性能结果与 Mistral 两款新模型，无既有 10 厂点位的新测量），榜单关键值逐项一致（Fable 5.2 Max 65/$26.54、Astra Max 64/$6.13、Neon XHigh 62/$6.44、Carbon High 60/$7.76、Opus 5.5 Max 59/$10.04、Sol Max 57/$1.01、Sonnet 5.5 Max 55/$10.02、Hydrogen XHigh 54/$3.16、Terra Max 51/$0.96、MiniMax-M4 Max 47/$1.74、Kimi K3.1 Pro 47/$3.68、GLM-5.4 Max 42/$5.08、DeepSeek 1214 Max 41/$0.86、Haiku 5.5 Max 37/$1.87、Grok 4.7 XHigh 35/$12.43、GLM-5.3 Flash Max 28/$0.58、Luna Max 28/$0.20、Ling 3.2 Flash 33/$0.76、MiMo Pro 30/$0.26）；OpenAI API 价目 `gpt-6.3-astra` $8/$40、`gpt-6.2-sol` $2/$10、`gpt-6.1-terra` $1/$5、`gpt-6-luna` $0.10/$0.50 与 Ultrafast 促销（至 2027-02-28，之后 6×）未变（12-15 起不受理新的自助微调、Skydive 与 dots 邮件属产品功能）；Anthropic 最新仍是 11-09 Fable 5.2 / Mythos 5.2（$8/$40、Fast $16/$80），Pro $20 / Max $100（含 $100 API credits）/ Ultra $200（含 $200 API credits）未变，12-15~12-17 只有风险报告更新、政策原则、Arm 硬件标准与 Claude Conjectures 科研公告；Google 12-16 只发 Gemini Live 1 GA / Live Duplex 1 / Live Interactions API（语音线，无 AA Intelligence 测量），文本价目 $4/$20、$3/$15、$1.50/$7.50 与各档模型权限未变；DeepSeek 自 12-14 无新公告，峰谷价未变；Z.ai 仍是 11-23 GLM-5.4，$1.4/$0.26/$4.4 与 Coding Lite $12.6 / Pro $56 / Max $117.6（官网 $18 起，折 30%）未变；Kimi 仍是 K3.1 Pro（$2/$10，Highspeed $4/$20）、K3 $3/$15，五档与旧版存量规则未变（12-04 只是游戏行业方案）；MiMo 仍 V2.6 系列（Pro $0.435/$0.87、Flash $0.14/$0.28），Token Plan 四档 $6/$16/$50/$100 与 4.1B/11B/38B/82B Credits 未变；xAI `grok-4.7` 仍 $2/$6、500K 上下文（12-14 只新增 429 `slow_down` 限流），X Subscription 五档 $0/$8/$30/$100/$200（4×/15×/50× 共用周额度）、旧 SuperGrok 保留、API 单独计费均未变。
+- **来源**：[OpenAI — Bringing Chat and Work together in ChatGPT](https://help.openai.com/en/articles/20001733) · [OpenAI — ChatGPT release notes（12-14）](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · [OpenAI — API 定价](https://developers.openai.com/api/docs/pricing) · [AA — Changelog](https://artificialanalysis.ai/changelog) · [AA — Mistral 5 Flash](https://artificialanalysis.ai/models/mistral-5-0-flash) · [AA 榜单（v5.0.2）](https://artificialanalysis.ai/leaderboards/models) · [AA v5.0.2 方法](https://artificialanalysis.ai/methodology/intelligence-benchmarking) · [Anthropic — 定价](https://www.anthropic.com/pricing) · [Gemini API release notes](https://aistudio.google.com/docs/changelog) · [Gemini 模型权限帮助页](https://support.google.com/gemini/answer/18648722) · [DeepSeek — Models & Pricing](https://api-docs.deepseek.com/quick_start/pricing/) · [Z.ai — 定价](https://docs.z.ai/guides/overview/pricing) · [Kimi — 模型定价](https://platform.kimi.ai/docs/pricing/chat) · [MiMo — Token Plan](https://mimo.mi.com/docs/zh-CN/tokenplan) · [xAI — Grok models](https://docs.grok.com/developers/models) · [xAI — X Subscription 定价](https://docs.grok.com/x-subscription/pricing)
 
 ## 2026-12-16 Gemini Titanium 以受限 Fairwind Beacon 档位发布（无公开 API 与单价、AA 无测量；模型行零改动）
 
