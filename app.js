@@ -5,7 +5,7 @@
   const baselineRaw = D.baseline.costPerTask;
   const state = {
     providers: new Set(Object.keys(D.providerColors)),
-    efforts: new Set(["none","low","medium","high","xhigh","max","persistent","default"]),
+    efforts: new Set(["none","minimal","low","medium","high","xhigh","max","persistent","default"]),
     showEstimated: true,
     showDeprecated: false,
     correction: true,
@@ -19,7 +19,7 @@
   // Rule: default detail should show the current recommended point, not an empty placeholder.
   state.selectedModel = D.models.find(d => d.status === "current" && d.featured === "frontier-value") || null;
 
-  const effortLabel = {none:"None",low:"Low",medium:"Medium",high:"High",xhigh:"XHigh",max:"Max",persistent:"Persistent",default:"Default"};
+  const effortLabel = {none:"None",minimal:"Minimal",low:"Low",medium:"Medium",high:"High",xhigh:"XHigh",max:"Max",persistent:"Persistent",default:"Default"};
   const q = id => document.getElementById(id);
 
 
@@ -214,7 +214,7 @@
       update();
     });
     const ef = q("effortFilters");
-    ["none","low","medium","high","xhigh","max","persistent","default"].forEach(effort => {
+    ["none","minimal","low","medium","high","xhigh","max","persistent","default"].forEach(effort => {
       const b = document.createElement("button"); b.className="pill active"; b.textContent=effortLabel[effort];
       b.onclick=()=>{state.efforts.has(effort)?state.efforts.delete(effort):state.efforts.add(effort);b.classList.toggle("active");update();};
       ef.appendChild(b);
