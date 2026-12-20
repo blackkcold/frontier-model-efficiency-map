@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Data snapshot: <strong>2026-12-19</strong> · 10 providers · AA v5.1 · No tracking
+  Data snapshot: <strong>2026-12-20</strong> · 10 providers · AA v5.1 · No tracking
 </p>
 
 ---
@@ -151,6 +151,17 @@ AA 现把 GPT-6.2 Astra、GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash、GLM-5.3
 v5.1 下满足 ≥48 的最低实测成本点是 **GPT-6.2 Sol Medium 48 / $0.47**（原始 47.9，AA 页面取整 48，正好落在固定门槛上；若按未取整值，最低点会变成同族 High 51 / $0.65，留待规则确认）。绝对能力现为公开可用的 **Fable 5.2 Max 62 / $32.63**。
 
 这让推荐更接近“这个模型能不能完成目标任务，以及完成它要消耗多少资源”。
+
+## 2026-12-20 Google AI Ultra 试点：可在官方列名第三方 coding agent 用独立月度额度（12-09 发布，至 2027-01-09；AA v5.1 不变，模型行零改动）
+
+AA Intelligence Index 仍为 **v5.1**，`current` 点维持 **71 个**，能力与任务成本本轮**一个都没动**；改动仅限 `updated` 日期、两条 Google Ultra Plan 注记、页面 Google 订阅说明与来源。
+
+- **官方（Google，美国，个人 Google AI Ultra，2026-12-09 发布，试点至 2027-01-09）**：Google 在官方博客与 Gemini API 文档同步上线「在合格 coding agent 中使用 Google AI Ultra」试点。Ultra 订户获得一份**额外、独立的月度额度**，可在 **Amp、fx（Vercel）、Hermes Agent、omp、OpenClaw、OpenCode、Pi** 这些官方列名应用里调用 **Gemini 4 Neon / Carbon / Hydrogen 与 Gemini 3.5 Flash-Lite**；官方写明不占用 Gemini App、Google AI Studio、Google Antigravity 的现有额度。资格：个人 Google AI Ultra（`@gmail.com` 本人或付费家庭组管理员）；**共享家庭成员、AI Pro、AI Plus、Workspace / Education / Ultra for Business 均不支持**（后几类需自行接 Gemini API key）。连接仅授予推理权限，不含 Gmail / Drive / Chat / Cloud Billing / API key；额度用尽可接 API key 或使用 Ultra 内含的月度 API credits。Antigravity 仍是官方推荐的主力 coding 入口。
+- **为什么算实质变化**：这是影响额度与使用范围的官方 Plan 政策——新增一份独立额度、限定可接入的第三方工具白名单与账号资格；因此补进两条 Ultra Plan 注记与页面 Google 订阅说明。套餐价格与档位未变（Ultra 5x $99.99 / Ultra 20x $199.99，均未含 API 赠送额度变化）。
+- **为什么今天才补**：试点 12-09 发布，但没有出现在 Gemini API release notes（该页 12-08 与 12-10 之间有断层），前几轮核验按 release notes 逐条过，漏掉了博客条目。本轮按博客归档逐条复核抓到，按实际发布日（12-09）记录，不写成「今日新增」。
+- **推荐变化：无。** 绝对能力仍 **Claude Fable 5.2 · Max 62 / $32.63**；前沿性价比仍 **GPT-6.2 Sol · Medium 48 / $0.47**（≥48 门槛下最低实测成本；按未取整 47.9 则变为 Sol High 51 / $0.65，规则待确认）；开放权重性价比仍 **MiMo V2.6 Pro · 27 / $0.32**。Plan 推荐（ChatGPT Pro 100、Claude Max、GLM Coding Lite、Kimi Plus）不变——试点改变的是 Ultra 的使用范围，不是 API 任务成本或取点门槛。
+- **同日核验的无变化项**：AA 未换版（方法页标题仍 v5.1，changelog 最新条目为 12-18 Muse Glimmer 1.5 与 Gemini Helium 五档，12-19~12-20 无新测量），关键点与 `data.js` 逐项一致（Fable 5.2 Max 62 / $32.63、Astra Max 61 / $8.06、Helium XHigh 55 / $3.80、Kimi K3.1 Pro Max 43 / $4.59、GLM-5.4 Low 27 / $3.47 与 Max 37 / $6.62、Grok 4.7 XHigh 34 / $14.89、DeepSeek 1214 Max 38 / $0.97、MiMo V2.6 Pro 27 / $0.32）；OpenAI 12-18 只发 `gpt-live-1.2`（语音线，非文本 LLM，不建点），`gpt-6.3-astra` $8/$40 等价目、12-14 起 Chat/Work 合并与共用 token 额度均未变，弃用表无 GPT-6.x 新条目；Anthropic 最新为 12-17 Claude Conjectures（科研目录 + 资助），模型与价目仍停在 11-09 Fable 5.2 / Mythos 5.2，Pro $20 / Max $100 / Ultra $200 未变；Google 12-16 Gemini Live 1 GA（语音线）、12-18 Helium GA（已入图），文本价目 $4/$20、$3/$15、$1.50/$7.50 未变，弃用表仅 Argon（12-15 已生效，已入历史层）；DeepSeek 自 12-14 无新公告，峰谷价未变；Z.ai 价目 $1.4 / $0.26 / $4.4 与 Coding 三档未变；Kimi 开放平台 K3.1 Pro $2/$10、K3 $3/$15 未变，会员规则（新套餐 Plus 起 Kimi Code 无周限额、旧套餐保留周限额）与帮助页一致；MiMo 仍 V2.6 系列，Token Plan 四档 $6/$16/$50/$100 未变；xAI `grok-4.7` $2/$6（≥200K $4/$12）、`grok-4.6` 仍列价目但 AA 已弃用，X Subscription 五档 $0/$8/$30/$100/$200（1×/4×/15×/50× 共用周额度）、Grok Bot 仅 Premium 起且计入同一周池、旧 SuperGrok 保留、API 单独计费均未变。
+- **来源**：[Google — 在合格 coding agent 中使用 Google AI Ultra（12-09）](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) · [Gemini API — 试点规则与资格](https://aistudio.google.com/docs/google-ai-plan-in-other-apps) · [AA — 方法论 v5.1](https://artificialanalysis.ai/methodology/intelligence-benchmarking) · [AA — Changelog](https://artificialanalysis.ai/changelog) · [OpenAI — API Changelog](https://developers.openai.com/api/docs/changelog) · [Anthropic — News](https://www.anthropic.com/news) · [Gemini API — Release notes](https://aistudio.google.com/docs/changelog) · [DeepSeek — Change Log](https://api-docs.deepseek.com/updates/) · [Z.ai — 定价](https://docs.z.ai/guides/overview/pricing) · [xAI — API Pricing](https://docs.grok.com/developers/pricing)
 
 ## 2026-12-19 AA Intelligence Index v5.1 换版：整表 re-base，新增 Gemini Helium 五档，7 个档位转待测
 
