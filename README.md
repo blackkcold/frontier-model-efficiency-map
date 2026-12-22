@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Data snapshot: <strong>2026-12-20</strong> · 10 providers · AA v5.1 · No tracking
+  Data snapshot: <strong>2026-12-22</strong> · 10 providers · AA v5.1 · No tracking
 </p>
 
 ---
@@ -41,7 +41,7 @@
 
 > 当前前沿性价比推荐：**GPT-6.2 Sol · Medium**。
 >
-> 当前绝对能力最高点：**Claude Fable 5.2 · Max**。
+> 当前绝对能力最高点：**Claude Opus 5.6 · Max**。
 
 ## 交互细节
 
@@ -63,7 +63,7 @@
 | Provider | 当前模型族 |
 | --- | --- |
 | OpenAI | GPT-6 Luna · GPT-6.1 Terra · GPT-6.3 Astra（五档固定推理；Persistent 在 v5.1 待测）· GPT-6.2 Sol · GPT-6.2 Astra / GPT-6.1 Sol / GPT-6 Astra / GPT-6 Sol（AA 标为 deprecated，默认隐藏） |
-| Anthropic | Claude Haiku 5.5 · Claude Sonnet 5.5 · Claude Opus 5.5 · Claude Fable 5.2（v5.1 五档全测；Fable 5.1 已被 AA 标为 deprecated，默认隐藏） |
+| Anthropic | Claude Haiku 5.5 · **Claude Opus 5.6** · **Claude Sonnet 5.6** · Claude Fable 5.2（v5.1 五档全测）· Claude Opus 5.5 / Sonnet 5.5（AA 标为 deprecated，默认隐藏）· Fable 5.1（已 deprecated，默认隐藏） |
 | Google | **Gemini Helium**（12-18 新发布，接替 Hydrogen；Minimal / Low / Medium / High / XHigh，AA v5.1 五档全测）· Gemini 4 Carbon（High / Medium / Low）· Gemini 4 Hydrogen（XHigh / High / Medium / Low，仍可调用）· Gemini 4 Neon（XHigh / High / Medium / Low）· Gemini 4 Argon（**12-15 已 shutdown**，API 自动路由 Carbon，转 deprecated 默认隐藏）· Gemini 3.8 Flash（AA 标为 deprecated，默认隐藏） |
 | DeepSeek | 1214 在 DeepSeek 官方端点的 AA v5.1 实测为 **High 36 / $0.96 · Max 38 / $0.97**。1017 三档和 0910 仅在历史开关开启时显示 |
 | Z.ai | GLM-5.4（AA v5.1 Low 27 / $3.47 · Max 37 / $6.62；High 待测）· GLM-5.3 Flash（26 / $0.81，AA 变体标签改为 Max）；GLM-5.3（AA 标为 deprecated，默认隐藏） |
@@ -79,7 +79,7 @@
 | 目标 | 推荐 | AA Index | AA task cost | 备注 |
 | --- | --- | ---: | ---: | --- |
 | 前沿性价比 | **GPT-6.2 Sol · Medium** | 48 | $0.47 | 门槛 ≥48 下最低实测任务成本（原始 47.9，AA 页面取整 48，正好落在门槛上）；若按未取整值，最低为 Sol High 51 / $0.65 |
-| 绝对能力 | **Claude Fable 5.2 · Max** | 62 | $32.63 | 公开可用最高；次高 **GPT-6.3 Astra Max（61 / $8.06）**，第三档 Gemini 4 Neon XHigh（59 / $7.52）与 Fable 5.2 XHigh（59 / $18.26）、Astra XHigh（59 / $3.37）。日常主力仍建议 Opus 5.5 Max（55 / $12.22）；Gemini Helium XHigh 同为 55 / $3.80 |
+| 绝对能力 | **Claude Opus 5.6 · Max** | 65 | $11.56 | 公开可用最高；次高为同族 Opus 5.6 XHigh（62 / $3.48）与 Fable 5.2 Max（62 / $32.63）；61 分有 GPT-6.3 Astra Max（61 / $8.06）与 Opus 5.6 High（61 / $2.20）。Sonnet 5.6 顶档 59 / $7.89 |
 | 开放权重性价比 | **MiMo V2.6 Pro** | 27 | $0.32 | 最便宜的开放权重实测点；能力更高的开放权重选项是 Kimi K3.1 Pro（43 / $4.59，最高开放权重）与 DeepSeek 1214 Max（38 / $0.97） |
 
 ## 怎么读这张图
@@ -92,7 +92,7 @@
 normalized capability = AA Intelligence Index / 当前图内最高点 × 100
 ```
 
-当前图内最高点为 Claude Fable 5.2 Max 62；代码用 `Math.max` 动态计算，不写死除数。这样不同 Provider 不需要混用各自的厂商 benchmark。
+当前图内最高点为 Claude Opus 5.6 Max 65；代码用 `Math.max` 动态计算，不写死除数。这样不同 Provider 不需要混用各自的厂商 benchmark。
 
 ### 2. 横轴：单任务消耗
 
@@ -148,9 +148,22 @@ AA 现把 GPT-6.2 Astra、GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash、GLM-5.3
 3. 估算点不参与“最高能力”结论；
 4. Plan 推荐与 API task cost 分开处理。
 
-v5.1 下满足 ≥48 的最低实测成本点是 **GPT-6.2 Sol Medium 48 / $0.47**（原始 47.9，AA 页面取整 48，正好落在固定门槛上；若按未取整值，最低点会变成同族 High 51 / $0.65，留待规则确认）。绝对能力现为公开可用的 **Fable 5.2 Max 62 / $32.63**。
+v5.1 下满足 ≥48 的最低实测成本点是 **GPT-6.2 Sol Medium 48 / $0.47**（原始 47.9，AA 页面取整 48，正好落在固定门槛上；若按未取整值，最低点会变成同族 High 51 / $0.65，留待规则确认）。绝对能力现为公开可用的 **Opus 5.6 Max 65 / $11.56**。
 
 这让推荐更接近“这个模型能不能完成目标任务，以及完成它要消耗多少资源”。
+
+## 2026-12-22 Claude Opus 5.6 / Sonnet 5.6：AA v5.1 新增 10 个实测点，绝对能力推荐换人
+
+AA Intelligence Index 仍为 **v5.1**（未换版，方法页与榜单标识都是 v5.1）。`current` 点维持 **71 个**：新增 Claude Opus 5.6 五档、Claude Sonnet 5.6 五档；Opus 5.5 与 Sonnet 5.5 各五档由 `current` 转 `deprecated`（默认隐藏）。主图最高点由 Fable 5.2 Max 62 升到 **Claude Opus 5.6 Max 65**，归一化分母由 `Math.max` 自动跟随。
+
+- **官方（Anthropic，美国，2026-12-21 发布）**：Opus 5.6 接替 Opus 5.5，**API 单价不变**：`$4/M` 输入、`$20/M` 输出，缓存写 `$5/M`（5 分钟）/ `$8/M`（1 小时）、缓存读 `$0.20/M`；Sonnet 5.6 接替 Sonnet 5.5，`$2/M` 输入、`$10/M` 输出、缓存读 `$0.10/M`，并成为 **Claude 免费版的默认模型**。两款均 1M 上下文、五档思考强度 **low / medium / high / xhigh / max**（默认 medium）；Opus 5.6 的 Fast 模式 `$8/$40`，先在 Google Cloud 上线，Claude Platform「coming soon」。可用范围：Claude Pro / Max / Ultra / Team 及已开通的 Enterprise；开发者侧为 Claude Platform 原生 API、AWS、Google Cloud、Microsoft Foundry。**AA 官方口径引用**：Anthropic 公告的对比表直接写「AA Intelligence Index v5.1：Opus 5.6 65 / Sonnet 5.6 59 / Fable 5.2 62 / GPT-6.3 Astra 61 / Gemini 4 Neon 59」，与 AA 线上一致。
+- **AA 第三方实测（v5.1，2026-12-22 抓自各模型页内嵌 `initialModels`）**：Opus 5.6 —— low **59 / $1.44**、medium **59 / $1.62**、high **61 / $2.20**、xhigh **62 / $3.48**、max **65 / $11.56**；Sonnet 5.6 —— low **46 / $0.56**、medium **49 / $0.74**、high **54 / $1.42**、xhigh **57 / $2.83**、max **59 / $7.89**。releases 页记为 5 effort levels（Opus 59–65 / $1.44–$11.56，Sonnet 46–59 / $0.56–$7.89），与逐档值一致。两族均为 `(Max, Default Fallback)` 变体行，沿用 Anthropic 既有口径。
+- **状态变更**：AA 模型页已写明 Opus 5.5 / Sonnet 5.5「This model is deprecated… Anthropic has launched a newer release」，重测由 6 小时降为 18 小时；分数未变，故本页 10 个旧点只改 `status`、默认隐藏，不删行、不改数值。
+- **为什么算实质变化**：新模型发布 + AA 同版五档实测 + 主图最高点变化（62 → 65），直接改变归一化分母与绝对能力推荐。
+- **推荐变化**：**绝对能力由 Claude Fable 5.2 · Max（62 / $32.63）换为 Claude Opus 5.6 · Max（65 / $11.56）**——指数 +3、任务成本约为原来的 1/3；次高为同族 Opus 5.6 XHigh（62 / $3.48）与 Fable 5.2 Max（62 / $32.63）。**前沿性价比不变**：仍 GPT-6.2 Sol Medium 48 / $0.47（新点里 Sonnet 5.6 Medium 49 / $0.74 过门槛但贵 1.6 倍，Opus 5.6 Low 59 / $1.44 更贵）。**开放权重性价比不变**：MiMo V2.6 Pro 27 / $0.32。Plan 推荐（ChatGPT Pro 100、Claude Max、GLM Coding Lite、Kimi Plus）不变。
+- **Plan 侧（临时活动，不改 plans 表）**：12-21 至 2027-01-03 16:00 PT，创建于 12-21 10:00 PT 之前的合规 Pro / Max / Ultra / Team / 按席位 Enterprise 账号用量上限最高翻倍（另赠一次额度重置与 Max/Ultra 访客通行证）；属节假日促销，非定价或套餐结构变更，已写入页面 Anthropic 说明。
+- **同日核验的无变化项**：AA 未换版，7 个待测档位仍为空（GLM-5.4 High、Kimi K3.1 Pro High、MiMo V2.6 Flash、GPT-6.3 Astra Persistent、MiniMax-M4 Medium/High/XHigh）；OpenAI 仍为 12-11 GPT-6.3 Astra（$8/$40，272K 以上 $16/$60，persistent 待测），12-14 起的 Chat/Work 合并与 ChatGPT–Codex 共用 token 额度未变；Google 价目表为 Carbon/Argon $4/$20、Neon $3/$15、Hydrogen/Helium $1.50/$7.50，12-15 Argon shutdown 已入表，**Gemini 3.8 Flash 与 3.6 Flash 将于 2027-01-01 翻倍**（当前未跟踪该 Flash 代，记观察项）；DeepSeek 1214 单价与峰谷时段未变（$0.15/$0.60 off-peak，$0.30/$1.20 peak）；Z.ai GLM-5.4 价目与 Coding Plan 额度未变；Kimi K3.1 Pro 仍为最高开放权重（43 / $4.59）；Xiaomi Token Plan 与 MiMo V2.6 价目未变；xAI 线上仍只有 Grok 4.7 三档（Low 28 / High 33 / XHigh 34），X Subscription 五档与共享周额度未变，**Grok 4.8 仅有 Musk 12-21 的「下周上线」表态，无官方发布、无 API、无 AA 测量，按传闻不建点**。
+- **来源**：[Anthropic — Introducing Claude Opus 5.6 and Claude Sonnet 5.6（12-21）](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) · [Anthropic — Claude Opus 5.6 模型页](https://www.anthropic.com/claude/opus) · [Claude Platform — 定价](https://platform.claude.com/docs/en/about-claude/pricing) · [AA — Claude Opus 5.6](https://artificialanalysis.ai/models/claude-opus-5-6) · [AA — Claude Sonnet 5.6](https://artificialanalysis.ai/models/claude-sonnet-5-6) · [AA — Releases](https://artificialanalysis.ai/models/releases) · [Claude 帮助中心 — 节假日用量条款](https://support.claude.com/en/articles/19096155) · [OpenAI — API pricing](https://developers.openai.com/api/docs/pricing) · [Gemini API — 定价](https://aistudio.google.com/docs/pricing) · [DeepSeek — 价格](https://api-docs.deepseek.com/quick_start/pricing) · [xAI — 模型与价格](https://docs.x.ai/developers/pricing)。
 
 ## 2026-12-20 Google AI Ultra 试点：可在官方列名第三方 coding agent 用独立月度额度（12-09 发布，至 2027-01-09；AA v5.1 不变，模型行零改动）
 
