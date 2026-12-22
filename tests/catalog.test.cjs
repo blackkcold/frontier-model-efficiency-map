@@ -54,9 +54,13 @@ test('v5.1 current points are paired, unique, and carry the re-based values', ()
   }
   for (const [family, effort, index, cost] of [
     ['Claude Fable 5.2', 'max', 62, 32.63],
+    ['Claude Opus 5.6', 'max', 65, 11.56],
+    ['Claude Opus 5.6', 'xhigh', 62, 3.48],
+    ['Claude Opus 5.6', 'high', 61, 2.2],
+    ['Claude Sonnet 5.6', 'max', 59, 7.89],
+    ['Claude Sonnet 5.6', 'low', 46, 0.56],
     ['GPT-6.3 Astra', 'max', 61, 8.06],
     ['Gemini 4 Neon', 'xhigh', 59, 7.52],
-    ['Claude Opus 5.5', 'max', 55, 12.22],
     ['Gemini 4 Carbon', 'high', 55, 8.8],
     ['GPT-6.2 Sol', 'max', 54, 1.14],
     ['GPT-6.2 Sol', 'medium', 48, 0.47],
@@ -104,5 +108,9 @@ test('v5.1 unmeasured variants are listed as pending, not drawn with stale value
   assert.equal(D.baseline.model, 'GPT-6 Luna');
   assert.equal(D.baseline.effort, 'max');
   assert.equal(D.baseline.costPerTask, 0.27);
-  assert.equal(Math.max(...D.models.filter(d => d.status === 'current').map(d => d.intelligence)), 62);
+  assert.equal(Math.max(...D.models.filter(d => d.status === 'current').map(d => d.intelligence)), 65);
+  for (const effort of ['low', 'medium', 'high', 'xhigh', 'max']) {
+    assert.equal(find('Claude Opus 5.5', effort).status, 'deprecated');
+    assert.equal(find('Claude Sonnet 5.5', effort).status, 'deprecated');
+  }
 });
