@@ -75,6 +75,7 @@ test('v5.1 current points are paired, unique, and carry the re-based values', ()
     ['MiniMax-M4', 'max', 43, 1.91],
     ['MiMo V2.6 Pro', 'default', 27, 0.32],
     ['Kimi K3.1 Pro', 'max', 43, 4.59],
+    ['Kimi K3.2 Flash', 'max', 43, 1.54],
     ['GLM-5.3 Flash', 'max', 26, 0.81],
   ]) {
     const d = find(family, effort);
