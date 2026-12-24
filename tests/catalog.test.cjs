@@ -70,7 +70,7 @@ test('v5.1 current points are paired, unique, and carry the re-based values', ()
     ['Gemini Helium', 'high', 50, 2.28],
     ['Gemini Helium', 'xhigh', 55, 3.8],
     ['Grok 4.7', 'xhigh', 34, 14.89],
-    ['Ling 3.2 Flash', 'default', 29, 1.05],
+    ['Ling 3.2 Flash', 'default', 29, 4.2],
     ['MiniMax-M4', 'low', 37, 1.49],
     ['MiniMax-M4', 'max', 43, 1.91],
     ['MiMo V2.6 Pro', 'default', 27, 0.32],
