@@ -9,14 +9,14 @@ const D = context.window.MODEL_DATA;
 const find = (family, effort) => D.models.find(d => d.family === family && d.effort === effort);
 const pending = (family, effort) => D.unbenchmarkedModels.find(d => d.family === family && d.effort === effort);
 
-test('1214 contributes two current, paired AA v5.1 measurements (High and Max)', () => {
+test('1214 contributes two current, paired AA v5.1.1 measurements (High and Max)', () => {
   const lookup = d => /1214/.test(d.family) || d.modelId === 'deepseek-flash';
   const points = D.models.filter(lookup);
   assert.equal(points.length, 2);
   assert.ok(D.unbenchmarkedModels.every(d => !lookup(d)));
   const byEffort = Object.fromEntries(points.map(d => [d.effort, d]));
-  assert.deepEqual([byEffort.high.intelligence, byEffort.high.cost], [36, 0.96]);
-  assert.deepEqual([byEffort.max.intelligence, byEffort.max.cost], [38, 0.97]);
+  assert.deepEqual([byEffort.high.intelligence, byEffort.high.cost], [37, 1.14]);
+  assert.deepEqual([byEffort.max.intelligence, byEffort.max.cost], [40, 1.17]);
   for (const d of points) {
     assert.equal(d.status, 'current');
     assert.equal(d.measured, true);
@@ -39,9 +39,9 @@ test('1017 is historical and not recommended from subscription-cost carryovers',
   assert.equal(D.models.find(d => d.featured === 'open-value').family, 'MiMo V2.6 Pro');
 });
 
-test('v5.1 current points are paired, unique, and carry the re-based values', () => {
+test('v5.1.1 current points are paired, unique, and carry the re-based values', () => {
   const current = D.models.filter(d => d.status === 'current');
-  assert.ok(current.length >= 70);
+  assert.equal(current.length, 73);
   const seen = new Set();
   for (const d of current) {
     assert.ok(d.provider in D.providerColors, d.provider);
@@ -53,29 +53,30 @@ test('v5.1 current points are paired, unique, and carry the re-based values', ()
     seen.add(key);
   }
   for (const [family, effort, index, cost] of [
-    ['Claude Fable 5.2', 'max', 62, 32.63],
-    ['Claude Opus 5.6', 'max', 65, 11.56],
+    ['Claude Fable 5.2', 'max', 62, 32.67],
+    ['Claude Opus 5.6', 'max', 65, 11.54],
     ['Claude Opus 5.6', 'xhigh', 62, 3.48],
     ['Claude Opus 5.6', 'high', 61, 2.2],
-    ['Claude Sonnet 5.6', 'max', 59, 7.89],
+    ['Claude Sonnet 5.6', 'max', 59, 7.96],
     ['Claude Sonnet 5.6', 'low', 46, 0.56],
-    ['GPT-6.3 Astra', 'max', 61, 8.06],
-    ['Gemini 4 Neon', 'xhigh', 59, 7.52],
-    ['Gemini 4 Carbon', 'high', 55, 8.8],
+    ['GPT-6.3 Astra', 'max', 61, 8.71],
+    ['GPT-6.3 Astra', 'persistent', 61, 30.53],
+    ['Gemini 4 Neon', 'xhigh', 59, 7.54],
+    ['Gemini 4 Carbon', 'high', 55, 8.75],
     ['GPT-6.2 Sol', 'max', 54, 1.14],
     ['GPT-6.2 Sol', 'medium', 48, 0.47],
     ['Gemini Helium', 'minimal', 21, 0.15],
     ['Gemini Helium', 'low', 25, 0.21],
     ['Gemini Helium', 'medium', 40, 0.91],
-    ['Gemini Helium', 'high', 50, 2.28],
+    ['Gemini Helium', 'high', 50, 2.25],
     ['Gemini Helium', 'xhigh', 55, 3.8],
-    ['Grok 4.7', 'xhigh', 34, 14.89],
-    ['Ling 3.2 Flash', 'default', 29, 4.2],
-    ['MiniMax-M4', 'low', 37, 1.49],
-    ['MiniMax-M4', 'max', 43, 1.91],
+    ['Grok 4.7', 'xhigh', 34, 16.07],
+    ['Ling 3.2 Flash', 'default', 30, 4.06],
+    ['MiniMax-M4', 'low', 38, 1.19],
+    ['MiniMax-M4', 'max', 43, 1.8],
     ['MiMo V2.6 Pro', 'default', 27, 0.32],
-    ['Kimi K3.1 Pro', 'max', 43, 4.59],
-    ['Kimi K3.2 Flash', 'max', 43, 1.54],
+    ['Kimi K3.1 Pro', 'max', 43, 4.55],
+    ['Kimi K3.2 Flash', 'max', 44, 1.64],
     ['GLM-5.3 Flash', 'max', 26, 0.81],
   ]) {
     const d = find(family, effort);
@@ -88,9 +89,8 @@ test('v5.1 current points are paired, unique, and carry the re-based values', ()
   assert.equal(D.correction.persistent, 1);
 });
 
-test('v5.1 unmeasured variants are listed as pending, not drawn with stale values', () => {
+test('v5.1.1 unmeasured variants are listed as pending, not drawn with stale values', () => {
   for (const [family, effort] of [
-    ['GPT-6.3 Astra', 'persistent'],
     ['GLM-5.4', 'high'],
     ['Kimi K3.1 Pro', 'high'],
     ['MiMo V2.6 Flash', 'default'],
