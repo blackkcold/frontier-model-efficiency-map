@@ -15,7 +15,7 @@
   ·
   <a href="#方法论">Methodology</a>
   ·
-  <a href="LICENSE">MIT</a>
+  <a href="LICENSE">MITNC-1.0</a>
 </p>
 
 <p align="center">
@@ -599,7 +599,7 @@ python3 -m http.server 8000
 ## Project
 
 - Live site: https://blackkcold.github.io/frontier-model-efficiency-map/
-- License: [MIT](LICENSE)
+- License: [MITNC-1.0 (MIT + NO CLAUDE)](LICENSE), source-available (not OSI-approved open source). Applies to project-owned code, original documentation, design and compilation to the extent protected and owned by the project. Third-party benchmark measurements, pricing, linked sources, trademarks and other third-party material are **not** relicensed by this notice; their respective rights and terms remain intact. Earlier versions retain their existing grants.
 - Contribution: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Security: [SECURITY.md](SECURITY.md)
 - Validation: `Static validation`
