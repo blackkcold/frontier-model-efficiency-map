@@ -94,12 +94,14 @@
   function metric(d, axis) {
     if (d.status === 'pending') return 'N/A';
     const money = axis === 'cost' || axis === 'ratio';
+    if (money ? typeof d.cost !== 'number' : typeof d.intelligence !== 'number') return 'N/A';
     const span = money ? d.costRange : d.intelligenceRange;
     const fmt = v => axis === 'index' ? String(v)
       : axis === 'normalized' ? (v / leader * 100).toFixed(1)
       : axis === 'ratio' ? (v * corr(d) / baselineCost()).toFixed(2) + '×'
       : '$' + v.toFixed(v < .01 ? 4 : 2);
-    return span ? span.map(fmt).join('–') : (d.measured ? '' : '≈') + fmt(money ? d.cost : d.intelligence);
+    const approx = d.measured || (d.benchmarkStatus === 'pending' && !money) ? '' : '≈';
+    return span ? span.map(fmt).join('–') : approx + fmt(money ? d.cost : d.intelligence);
   }
   function xValue(d) { return state.xMetric === "ratio" ? ratio(d) : correctedCost(d); }
   function yValue(d) { return state.yMetric === "normalized" ? normalized(d) : d.intelligence; }
@@ -110,9 +112,9 @@
       el.innerHTML = '<div class="model-detail-empty">点击散点或展开后的模型标签查看详情（悬浮不改变选择）</div>';
       return;
     }
-    const pending = d.status === "pending";
+    const pending = d.status === "pending" || d.benchmarkStatus === "pending";
     const approx = !d.measured && !pending ? "≈" : "";
-    const dataTag = pending ? '<span class="tag est">当前版 · 待 AA 实测</span>' : d.measured
+    const dataTag = pending ? `<span class="tag est">当前版 · ${typeof d.intelligence === "number" ? "缺任务成本" : "待 AA 实测"}</span>` : d.measured
       ? '<span class="tag">第三方统一实测</span>'
       : '<span class="tag est">参考估算 · 待 AA 实测</span>';
     const statusTag = d.status === "deprecated" ? '<span class="tag dep">已弃用</span>' : d.status === "historical" ? '<span class="tag dep">历史版本</span>' : '';
@@ -580,7 +582,7 @@
     });
     pending.forEach(d=>{
       const tr=document.createElement('tr');tr.tabIndex=0;tr.className='unbenchmarked-row';tr.setAttribute('role','button');
-      tr.setAttribute('aria-label',d.family+'，官方已发布，AA 待测');
+      tr.setAttribute('aria-label', d.family + (typeof d.intelligence === "number" ? '，AA 已测能力，缺任务成本' : '，官方已发布，AA 待测'));
       const openPending = () => {
         pickModel(d);
         q("modelDetail").setAttribute("tabindex", "-1");
@@ -589,7 +591,10 @@
       tr.onclick=openPending;
       tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPending();}};
       const color = D.providerColors[d.provider] || "currentColor";
-      tr.innerHTML=`<td><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${color};margin-right:5px"></i>${d.provider}</span></td><td>${d.family} <span class="tag est">当前版 · 待测</span></td><td>${effortLabel[d.effort]||"—"}</td><td>N/A</td><td>N/A</td><td>N/A</td><td>N/A</td><td>待 AA 独立测量</td>`;
+      const hasIndex = typeof d.intelligence === "number";
+      const idxCell = hasIndex ? d.intelligence : "N/A";
+      const normCell = hasIndex ? (d.intelligence / leader * 100).toFixed(1) : "N/A";
+      tr.innerHTML=`<td><span class="tag"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${color};margin-right:5px"></i>${d.provider}</span></td><td>${d.family} <span class="tag est">当前版 · ${hasIndex ? "缺成本" : "待测"}</span></td><td>${effortLabel[d.effort]||"—"}</td><td class="num">${idxCell}</td><td class="num">${normCell}</td><td class="num">N/A</td><td class="num">N/A</td><td>${hasIndex ? "AA 已测能力 · 缺任务成本" : "待 AA 独立测量"}</td>`;
       pendingBody.appendChild(tr);
     });
     arr.forEach(d=>{

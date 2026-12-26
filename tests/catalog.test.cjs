@@ -115,3 +115,19 @@ test('v5.1.1 unmeasured variants are listed as pending, not drawn with stale val
     assert.equal(find('Claude Sonnet 5.5', effort).status, 'deprecated');
   }
 });
+
+test('Ling 3.3 Flash has AA capability but no paired task cost, so it stays off the chart', () => {
+  assert.equal(find('Ling 3.3 Flash', 'default'), undefined);
+  const d = pending('Ling 3.3 Flash', 'default');
+  assert.ok(d, 'Ling 3.3 Flash pending row missing');
+  assert.equal(d.provider, 'inclusionAI');
+  assert.equal(d.modelId, 'ling-3-3-flash');
+  assert.equal(d.benchmarkStatus, 'pending');
+  assert.equal(d.intelligence, 41);
+  assert.equal(d.cost, null);
+  assert.equal(d.measured, false);
+  assert.equal(d.status, 'current');
+  assert.ok(D.sources.some(s => s.url === 'https://artificialanalysis.ai/models/ling-3-3-flash'));
+  assert.equal(find('Ling 3.2 Flash', 'default').status, 'current');
+  assert.deepEqual([find('Ling 3.2 Flash', 'default').intelligence, find('Ling 3.2 Flash', 'default').cost], [30, 4.06]);
+});
