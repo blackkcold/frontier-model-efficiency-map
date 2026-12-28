@@ -24,6 +24,14 @@
 
 ---
 
+## What this map answers / 适用场景
+
+- Compare LLM capability, reasoning effort and measured cost per benchmark task under the same Artificial Analysis methodology; filter by provider and inspect individual observations.
+- Select models against a capability threshold instead of comparing raw token list prices alone.
+- Compare subscription plan scenarios separately from measured task costs. Estimates, historical observations and missing values are explicitly identified; a task benchmark is not a user's actual API bill.
+
+这是独立的模型决策地图，而不是模型厂商或 Artificial Analysis 的官方产品。当前数据日期见页面和上方快照，结论仅限已纳入的可比数据；不保证实时模型权限、真实账单或实际任务效果。
+
 ## 先看体验
 
 <p align="center">
