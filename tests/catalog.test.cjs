@@ -9,12 +9,14 @@ const D = context.window.MODEL_DATA;
 const find = (family, effort) => D.models.find(d => d.family === family && d.effort === effort);
 const pending = (family, effort) => D.unbenchmarkedModels.find(d => d.family === family && d.effort === effort);
 
-test('1214 contributes two current, paired AA v5.1.1 measurements (High and Max)', () => {
+test('1214 contributes four current, paired AA v5.1.1 measurements (Non-reasoning, Low, High, Max)', () => {
   const lookup = d => /1214/.test(d.family) || d.modelId === 'deepseek-flash';
   const points = D.models.filter(lookup);
-  assert.equal(points.length, 2);
+  assert.equal(points.length, 4);
   assert.ok(D.unbenchmarkedModels.every(d => !lookup(d)));
   const byEffort = Object.fromEntries(points.map(d => [d.effort, d]));
+  assert.deepEqual([byEffort.none.intelligence, byEffort.none.cost], [25, 0.72]);
+  assert.deepEqual([byEffort.low.intelligence, byEffort.low.cost], [35, 0.77]);
   assert.deepEqual([byEffort.high.intelligence, byEffort.high.cost], [37, 1.14]);
   assert.deepEqual([byEffort.max.intelligence, byEffort.max.cost], [40, 1.17]);
   for (const d of points) {
@@ -41,7 +43,7 @@ test('1017 is historical and not recommended from subscription-cost carryovers',
 
 test('v5.1.1 current points are paired, unique, and carry the re-based values', () => {
   const current = D.models.filter(d => d.status === 'current');
-  assert.equal(current.length, 73);
+  assert.equal(current.length, 79);
   const seen = new Set();
   for (const d of current) {
     assert.ok(d.provider in D.providerColors, d.provider);
@@ -76,6 +78,10 @@ test('v5.1.1 current points are paired, unique, and carry the re-based values', 
     ['MiniMax-M4', 'max', 43, 1.8],
     ['MiMo V2.6 Pro', 'default', 27, 0.32],
     ['Kimi K3.1 Pro', 'max', 43, 4.55],
+    ['Kimi K3.2 Flash', 'low', 28, 0.35],
+    ['Kimi K3.2 Flash', 'medium', 33, 0.59],
+    ['Kimi K3.2 Flash', 'high', 39, 0.8],
+    ['Kimi K3.2 Flash', 'xhigh', 41, 0.96],
     ['Kimi K3.2 Flash', 'max', 44, 1.64],
     ['GLM-5.3 Flash', 'max', 26, 0.81],
   ]) {
