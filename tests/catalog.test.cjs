@@ -63,17 +63,20 @@ test('v5.1.1 current points are paired, unique, and carry the re-based values', 
     ['Claude Sonnet 5.6', 'low', 46, 0.56],
     ['GPT-6.3 Astra', 'max', 61, 8.71],
     ['GPT-6.3 Astra', 'persistent', 61, 30.53],
-    ['Gemini 4 Neon', 'xhigh', 59, 7.54],
+    ['Gemini 4 Neon', 'xhigh', 59, 10.81],
+    ['Gemini 4 Neon', 'medium', 51, 3.58],
     ['Gemini 4 Carbon', 'high', 55, 8.75],
     ['GPT-6.2 Sol', 'max', 54, 1.14],
     ['GPT-6.2 Sol', 'medium', 48, 0.47],
-    ['Gemini Helium', 'minimal', 21, 0.15],
-    ['Gemini Helium', 'low', 25, 0.21],
+    ['Gemini Helium', 'minimal', 21, 0.18],
+    ['Gemini Helium', 'low', 25, 0.27],
     ['Gemini Helium', 'medium', 40, 0.91],
     ['Gemini Helium', 'high', 50, 2.25],
     ['Gemini Helium', 'xhigh', 55, 3.8],
     ['Grok 4.7', 'xhigh', 34, 16.07],
-    ['Ling 3.2 Flash', 'default', 30, 4.06],
+    ['Ling 3.3 Flash', 'default', 41, 4.58],
+    ['GLM-5.4', 'low', 27, 8.42],
+    ['GLM-5.4', 'max', 37, 9.25],
     ['MiniMax-M4', 'low', 38, 1.19],
     ['MiniMax-M4', 'max', 43, 1.8],
     ['MiMo V2.6 Pro', 'default', 27, 0.32],
@@ -83,7 +86,7 @@ test('v5.1.1 current points are paired, unique, and carry the re-based values', 
     ['Kimi K3.2 Flash', 'high', 39, 0.8],
     ['Kimi K3.2 Flash', 'xhigh', 41, 0.96],
     ['Kimi K3.2 Flash', 'max', 44, 1.64],
-    ['GLM-5.3 Flash', 'max', 26, 0.81],
+    ['GLM-5.3 Flash', 'max', 26, 1.26],
   ]) {
     const d = find(family, effort);
     assert.ok(d, `${family}/${effort} missing`);
@@ -122,18 +125,18 @@ test('v5.1.1 unmeasured variants are listed as pending, not drawn with stale val
   }
 });
 
-test('Ling 3.3 Flash has AA capability but no paired task cost, so it stays off the chart', () => {
-  assert.equal(find('Ling 3.3 Flash', 'default'), undefined);
-  const d = pending('Ling 3.3 Flash', 'default');
-  assert.ok(d, 'Ling 3.3 Flash pending row missing');
+test('Ling 3.3 Flash now has a paired AA v5.1.1 task cost and enters the chart; Ling 3.2 is deprecated', () => {
+  const d = find('Ling 3.3 Flash', 'default');
+  assert.ok(d, 'Ling 3.3 Flash chart point missing');
   assert.equal(d.provider, 'inclusionAI');
   assert.equal(d.modelId, 'ling-3-3-flash');
-  assert.equal(d.benchmarkStatus, 'pending');
-  assert.equal(d.intelligence, 41);
-  assert.equal(d.cost, null);
-  assert.equal(d.measured, false);
   assert.equal(d.status, 'current');
+  assert.equal(d.measured, true);
+  assert.deepEqual([d.intelligence, d.cost], [41, 4.58]);
+  assert.equal(pending('Ling 3.3 Flash', 'default'), undefined);
   assert.ok(D.sources.some(s => s.url === 'https://artificialanalysis.ai/models/ling-3-3-flash'));
-  assert.equal(find('Ling 3.2 Flash', 'default').status, 'current');
-  assert.deepEqual([find('Ling 3.2 Flash', 'default').intelligence, find('Ling 3.2 Flash', 'default').cost], [30, 4.06]);
+  const old = find('Ling 3.2 Flash', 'default');
+  assert.equal(old.status, 'deprecated');
+  assert.deepEqual([old.intelligence, old.cost], [30, 6.25]);
+  assert.equal(D.unbenchmarkedModels.length, 6);
 });
