@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  Data snapshot: <strong>2026-12-30</strong> · 10 providers · AA v5.1.1 · No tracking
+  Data snapshot: <strong>2026-12-31</strong> · 10 providers · AA v5.1.1 · No tracking
 </p>
 
 ---
@@ -75,9 +75,9 @@
 | Google | **Gemini Helium**（12-18 新发布，接替 Hydrogen；Minimal / Low / Medium / High / XHigh，AA v5.1.1 五档全测）· Gemini 4 Carbon（High / Medium / Low）· Gemini 4 Hydrogen（XHigh / High / Medium / Low，仍可调用）· Gemini 4 Neon（XHigh / High / Medium / Low）· Gemini 4 Argon（**12-15 已 shutdown**，API 自动路由 Carbon，转 deprecated 默认隐藏）· Gemini 3.8 Flash（AA 标为 deprecated，默认隐藏） |
 | DeepSeek | 1214 在 DeepSeek 官方端点的 AA v5.1.1 实测为 **Non-reasoning 25 / $0.72 · Low 35 / $0.77 · High 37 / $1.14 · Max 40 / $1.17**（四档）。1017 三档和 0910 仅在历史开关开启时显示 |
 | Z.ai | GLM-5.4（AA v5.1.1 Low 27 / $8.42 · Max 37 / $9.25，任务成本 12-30 被 AA 重测；High 待测；权重 12-23 已开放，AA 标为 open weights）· GLM-5.3 Flash（26 / $1.26，AA 变体标签改为 Max）；GLM-5.3（AA 标为 deprecated，默认隐藏） |
-| Kimi | **Kimi K3.2 Flash**（12-22 发布；AA v5.1.1 五档全测：Low **28 / $0.35** · Medium **33 / $0.59** · High **39 / $0.80** · XHigh **41 / $0.96** · Max **44 / $1.64**；AA 仍标 proprietary；官方 API 平台 12-29 已上线 kimi-k3.2-flash，$0.30/$1.20、缓存 $0.006，5 档 low–max，权重仍未开放）· Kimi K3.1 Pro（AA v5.1.1：43 / $4.55，仍为最高开放权重；变体标签改为 Max，High 待测。权重 11-04 已在 Hugging Face 开放；AA 于 11-08 前改标为开放权重；Kimi K3 在 v5 为 N/A，已移除） |
+| Kimi | **Kimi K3.2 Flash**（12-22 发布；AA v5.1.1 五档全测：Low **28 / $0.24** · Medium **33 / $0.40** · High **39 / $0.55** · XHigh **41 / $0.67** · Max **44 / $1.13**，任务成本 12-31 按 Kimi 官方端点 $0.30/$1.20、缓存 $0.006 重测；AA 仍标 proprietary；官方 API 平台 12-29 已上线 kimi-k3.2-flash，5 档 low–max，权重仍未开放）· Kimi K3.1 Pro（AA v5.1.1：43 / $4.55，仍为最高开放权重；变体标签改为 Max，High 待测。权重 11-04 已在 Hugging Face 开放；AA 于 11-08 前改标为开放权重；Kimi K3 在 v5 为 N/A，已移除） |
 | Xiaomi | MiMo V2.6 Pro（AA v5.1.1：27 / $0.32）· MiMo V2.6 Flash（v5.1.1 暂无实测，待测）；Pro UltraSpeed（独立服务档，非 AA 实测点） |
-| xAI | Grok 4.7（AA v5.1.1 Low 28 / $4.38 · High 34 / $13.13 · XHigh 34 / $16.07）· Grok 4.6（AA 标为 deprecated，仅 XHigh 31 / $4.68 为 v5.0.2 末次实测，默认隐藏） |
+| xAI | Grok 4.7（AA v5.1.1 Low 28 / $4.28 · High 34 / $11.60 · XHigh 34 / $14.48，任务成本 12-31 重测）· Grok 4.6（AA 标为 deprecated，仅 XHigh 31 / $4.68 为 v5.0.2 末次实测，默认隐藏） |
 | inclusionAI | **Ling 3.3 Flash**（12-25 发布，MIT 开放权重；AA v5.1.1：41 / $4.58，已成对入主图）· Ling 3.2 Flash（AA 已标 deprecated，默认隐藏；30 / $6.25，MIT 开放权重） |
 | MiniMax | MiniMax-M4（AA v5.1.1：Low 38 / $1.19 · Max 43 / $1.80；Medium / High / XHigh 待测；按托管闭源口径标注） |
 | 聚合订阅 | OpenCode Go / Go Plus · CommandCode GOAT · Ollama Pro / Max（附单模型用满额度的情景折算；Go 系列额度共享） |
@@ -87,7 +87,7 @@
 | 目标 | 推荐 | AA Index | AA task cost | 备注 |
 | --- | --- | ---: | ---: | --- |
 | 前沿性价比 | **GPT-6.2 Sol · Medium** | 48 | $0.47 | 门槛 ≥48 下最低实测任务成本（原始 47.9，AA 页面取整 48，正好落在门槛上）；若按未取整值，最低为 Sol High 51 / $0.65 |
-| 绝对能力 | **Claude Opus 5.6 · Max** | 65 | $11.54 | 公开可用最高；次高为同族 Opus 5.6 XHigh（62 / $3.48）与 Fable 5.2 Max（62 / $32.67）；61 分有 GPT-6.3 Astra Max（61 / $8.71）、Astra Persistent（61 / $30.53）与 Opus 5.6 High（61 / $2.20）。Sonnet 5.6 顶档 59 / $7.96 |
+| 绝对能力 | **Claude Opus 5.6 · Max** | 65 | $11.54 | 公开可用最高；次高为同族 Opus 5.6 XHigh（62 / $3.48）与 Fable 5.2 Max（62 / $32.67）；61 分有 GPT-6.3 Astra Max（61 / $9.33）、Astra Persistent（61 / $32.18）与 Opus 5.6 High（61 / $2.20）。Sonnet 5.6 顶档 59 / $7.96 |
 | 开放权重性价比 | **MiMo V2.6 Pro** | 27 | $0.32 | 最便宜的开放权重实测点；能力更高的开放权重选项是 Kimi K3.1 Pro（43 / $4.55，最高开放权重）、Ling 3.3 Flash（41 / $4.58）、DeepSeek 1214 Max（40 / $1.17）与 12-23 开放权重的 GLM-5.4 Max（37 / $9.25） |
 
 ## 怎么读这张图
@@ -159,6 +159,15 @@ AA 现把 GPT-6.2 Astra、GPT-6.1 Sol、GPT-6 Astra、Gemini 3.8 Flash、GLM-5.3
 v5.1.1 下满足 ≥48 的最低实测成本点是 **GPT-6.2 Sol Medium 48 / $0.47**（原始 47.9，AA 页面取整 48，正好落在固定门槛上；若按未取整值，最低点会变成同族 High 51 / $0.65，留待规则确认）。绝对能力现为公开可用的 **Opus 5.6 Max 65 / $11.54**。
 
 这让推荐更接近“这个模型能不能完成目标任务，以及完成它要消耗多少资源”。
+
+## 2026-12-31 AA 同版重测 10 个档位任务成本（Kimi K3.2 Flash / Grok 4.7 / GPT-6.3 Astra）
+
+AA Intelligence Index 仍为 **v5.1.1**（方法页与 changelog 无换版条目；changelog 最新仍是 12-30 的 Xing4.1-flash，China Telecom，不在本页 10 厂范围）。本轮只更新同版内被 AA 重测的任务成本，**指数未变**；`current` 点仍 **79 个**、待测表仍 **6 个**，三锚点与推荐全部不变。
+
+- **AA 重测任务成本（指数未变）**：Kimi K3.2 Flash 五档 Low 28 / **$0.35 → $0.24**、Medium 33 / **$0.59 → $0.40**、High 39 / **$0.80 → $0.55**、XHigh 41 / **$0.96 → $0.67**、Max 44 / **$1.64 → $1.13**——AA 模型页现把 Kimi 自有机端点列为 provider（缓存折扣 98%，与官方 $0.30/$1.20、$0.006 缓存一致；每任务 46.8M 输入 + 297k 输出 tokens）；Grok 4.7 Low 28 / **$4.38 → $4.28**、High 34 / **$13.13 → $11.60**、XHigh 34 / **$16.07 → $14.48**（每任务 13.3M 输入 + 126k 输出 tokens）；GPT-6.3 Astra Max 61 / **$8.71 → $9.33**、Persistent 61 / **$30.53 → $32.18**，同族 High / XHigh 微调为 $2.40 / $3.39。官方 token 单价均未变（Kimi $0.30/$1.20、Grok 4.7 $2/$6、Astra $8/$40），不是厂商调价也不是换版；AA releases 汇总页缓存略滞后（Grok 4.7 仍写 $4.38–$16.07），以模型页实测值为准。
+- **推荐变化：无。** 绝对能力仍 **Claude Opus 5.6 · Max 65 / $11.54**；前沿性价比仍 **GPT-6.2 Sol · Medium 48 / $0.47**（Kimi K3.2 Flash Max 44 仍低于固定 48 门槛）；开放权重性价比仍 **MiMo V2.6 Pro 27 / $0.32**（Kimi 仍为 proprietary）。Plan 表零改动。
+- **同日核验的无变化项**：AA 未换版，6 个待测档位仍为空（GLM-5.4 High、Kimi K3.1 Pro High、MiMo V2.6 Flash、MiniMax-M4 Medium/High/XHigh），本页 10 厂无新模型或弃用；OpenAI 发布说明最新仍是 12-22/12-23 的功能更新（Financial Services、dot 会议记录、音效生成），API 价目 `gpt-6.3-astra` $8/$40、`gpt-6.2-sol` $2/$10、`gpt-6.1-terra` $1/$5、`gpt-6-luna` $0.10/$0.50 未变；Anthropic 最新仍是 12-21 Opus 5.6 / Sonnet 5.6（$4/$20、$2/$10，各五档），12-22~12-31 无新模型或套餐公告；Google release notes 最新仍是 12-22 Agent templates（产品功能），文本价目 $4/$20、$3/$15、$1.50/$7.50 未变；DeepSeek 价目（deepseek-flash 1214 峰谷价）未变；Z.ai GLM-5.4 $1.4/$0.26/$4.4 与 Coding Plan 三档未变；Kimi 价目 K3.2 Flash $0.30/$1.20、K3.1 Pro $2/$10 未变（K2 系列按计划 12 月底退役，不在本图表内）；Xiaomi MiMo V2.6 与 Token Plan 四档未变；xAI 模型文档仍只有 Grok 4.7（$2/$6，≥200K $4/$12），X Subscription 五档 $0/$8/$30/$100/$200（1×/4×/15×/50× 共用周额度）、旧 SuperGrok 保留、Grok Build/Bot 计入同一周池、API 单独计费均未变。
+- **来源**：[AA — Changelog](https://artificialanalysis.ai/changelog) · [AA — Kimi K3.2 Flash](https://artificialanalysis.ai/models/kimi-k3-2-flash) · [AA — Grok 4.7](https://artificialanalysis.ai/models/grok-4-7) · [AA — GPT-6.3 Astra](https://artificialanalysis.ai/models/gpt-6-3-astra) · [AA — Releases](https://artificialanalysis.ai/models/releases) · [AA — 方法 v5.1.1](https://artificialanalysis.ai/methodology/intelligence-benchmarking) · [Kimi API — 定价](https://platform.kimi.ai/docs/pricing/chat) · [OpenAI — ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) · [Anthropic — News](https://www.anthropic.com/news) · [Gemini API — Release notes](https://aistudio.google.com/docs/changelog) · [DeepSeek — Models & Pricing](https://api-docs.deepseek.com/quick_start/pricing/) · [Z.ai — 定价](https://docs.z.ai/guides/overview/pricing) · [MiMo — Token Plan](https://mimo.mi.com/docs/zh-CN/tokenplan) · [xAI — Models](https://docs.grok.com/developers/models)
 
 ## 2026-12-30 AA 补测 Ling 3.3 Flash（41 / $4.58）· 同版重测 7 个既有档位任务成本
 
