@@ -43,7 +43,7 @@ test('1017 is historical and not recommended from subscription-cost carryovers',
 
 test('v5.1.1 current points are paired, unique, and carry the re-based values', () => {
   const current = D.models.filter(d => d.status === 'current');
-  assert.equal(current.length, 79);
+  assert.equal(current.length, 80);
   const seen = new Set();
   for (const d of current) {
     assert.ok(d.provider in D.providerColors, d.provider);
@@ -73,9 +73,10 @@ test('v5.1.1 current points are paired, unique, and carry the re-based values', 
     ['Gemini Helium', 'medium', 40, 0.91],
     ['Gemini Helium', 'high', 50, 2.25],
     ['Gemini Helium', 'xhigh', 55, 3.8],
-    ['Grok 4.7', 'low', 28, 4.28],
-    ['Grok 4.7', 'high', 34, 11.6],
-    ['Grok 4.7', 'xhigh', 34, 14.48],
+    ['Grok 5', 'low', 48, 0.47],
+    ['Grok 5', 'medium', 57, 1.76],
+    ['Grok 5', 'high', 60, 2.98],
+    ['Grok 5', 'max', 60, 6.97],
     ['Ling 3.3 Flash', 'default', 41, 4.58],
     ['GLM-5.4', 'low', 27, 8.42],
     ['GLM-5.4', 'max', 37, 9.25],
@@ -141,4 +142,31 @@ test('Ling 3.3 Flash now has a paired AA v5.1.1 task cost and enters the chart; 
   assert.equal(old.status, 'deprecated');
   assert.deepEqual([old.intelligence, old.cost], [30, 6.25]);
   assert.equal(D.unbenchmarkedModels.length, 6);
+});
+
+test('Grok 5 beta enters the chart at four paired v5.1.1 levels; Grok 4.7 becomes deprecated', () => {
+  for (const [effort, index, cost] of [['low', 48, 0.47], ['medium', 57, 1.76], ['high', 60, 2.98], ['max', 60, 6.97]]) {
+    const d = find('Grok 5', effort);
+    assert.ok(d, `Grok 5/${effort} missing`);
+    assert.equal(d.provider, 'xAI');
+    assert.equal(d.modelId, 'grok-5-beta');
+    assert.equal(d.status, 'current');
+    assert.equal(d.measured, true);
+    assert.deepEqual([d.intelligence, d.cost], [index, cost]);
+    assert.equal(pending('Grok 5', effort), undefined);
+  }
+  for (const effort of ['low', 'high', 'xhigh']) {
+    const d = find('Grok 4.7', effort);
+    assert.equal(d.status, 'deprecated', `Grok 4.7/${effort} must be deprecated`);
+    assert.equal(d.featured, undefined);
+  }
+  assert.equal(find('Grok 4.7', 'low').intelligence, 28);
+  assert.ok(D.sources.some(s => s.url === 'https://artificialanalysis.ai/models/grok-5'));
+  assert.ok(D.sources.some(s => s.url === 'https://spacexsi.com/news/grok-5'));
+  // Grok 5 Low ties GPT-6.2 Sol Medium at the rounded 48 gate; the frontier-value anchor stays on Sol Medium.
+  assert.equal(D.models.find(d => d.featured === 'frontier-value').family, 'GPT-6.2 Sol');
+  assert.equal(D.models.find(d => d.featured === 'frontier-value').effort, 'medium');
+  const ge48 = D.models.filter(d => d.status === 'current' && d.intelligence >= 48).sort((a, b) => a.cost - b.cost);
+  assert.deepEqual([ge48[0].family, ge48[0].effort, ge48[0].cost], ['GPT-6.2 Sol', 'medium', 0.47]);
+  assert.deepEqual([ge48[1].family, ge48[1].effort, ge48[1].cost], ['Grok 5', 'low', 0.47]);
 });
