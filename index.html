@@ -35,7 +35,7 @@
       <div class="hero-title-row">
         <img class="hero-logo" src="assets/logo.svg" alt="Frontier Model Efficiency Map logo" />
         <div class="hero-title-copy">
-          <div class="eyebrow">FRONTIER MODEL EFFICIENCY MAP · 2026-12-31</div>
+          <div class="eyebrow">FRONTIER MODEL EFFICIENCY MAP · 2027-01-01</div>
           <h1>模型 × Reasoning：<span>能力 / 消耗 / Plan</span></h1>
         </div>
       </div>
@@ -62,7 +62,7 @@
       <article class="card rec-card accent-blue">
         <div class="card-label">前沿性价比 · 推荐</div>
         <h2>GPT‑6.2 Sol · Medium</h2>
-        <p>在 AA Index ≥48 的实测点里任务成本最低：Medium 48 / $0.47（原始 47.9，取整 48 正好在门槛上；按原始值则为 High 51 / $0.65）。同族 Max 54 / $1.14 更强但贵 2.4 倍。</p>
+        <p>在 AA Index ≥48 的实测点里任务成本最低：Medium 48 / $0.47（原始 47.9，取整 48 正好在门槛上；按原始值则为 High 51 / $0.65）。Grok 5 Low 同为 48 / $0.47 但为 beta 邀请制，暂不接位。同族 Max 54 / $1.14 更强但贵 2.4 倍。</p>
         <div class="metric-row"><span>AA Index <b>48</b></span><span>AA cost <b>$0.47/task</b></span><span id="frontierRatio">≈1.48× Luna Max</span></div>
       </article>
       <article class="card rec-card accent-orange">
@@ -148,8 +148,8 @@
       </article>
       <article class="card">
         <div class="card-label">AA 实测更新</div>
-        <h3>AA 重测 Kimi K3.2 Flash / Grok 4.7 / Astra 任务成本（指数未变）</h3>
-        <p>AA（12-31 抓取，仍 v5.1.1）同版重测 10 个档位任务成本，指数均未变：<b>Kimi K3.2 Flash</b> 五档改按 Kimi 自有机端点计价（缓存折扣 98%，对应官方 $0.30/$1.20、缓存 $0.006）——Low 28 / $0.24、Medium 33 / $0.40、High 39 / $0.55、XHigh 41 / $0.67、Max 44 / $1.13（原 $0.35 / $0.59 / $0.80 / $0.96 / $1.64）；<b>Grok 4.7</b> Low 28 / $4.28、High 34 / $11.60、XHigh 34 / $14.48（原 $4.38 / $13.13 / $16.07）；<b>GPT-6.3 Astra</b> Max 61 / $9.33、Persistent 61 / $32.18（原 $8.71 / $30.53），High / XHigh 微调为 $2.40 / $3.39。官方 token 单价均未变。current 点仍 79 个、待测表 6 个；绝对能力、前沿性价比、开放权重性价比三锚点与推荐均不变。</p>
+        <h3>Grok 5 以 beta 发布入图（48–60）· Grok 4.7 转 deprecated</h3>
+        <p>SpaceX 于 <b>2026-12-31</b> 发布 <b>Grok 5</b>（1.8T 参数 looped，beta 申请制；Ultra 订户与封闭测试可用，API <code>grok-5-beta</code> 仅限受邀企业团队）。AA v5.1.1 四档全测：<b>Low 48 / $0.47 · Medium 57 / $1.76 · High 60 / $2.98 · Max 60 / $6.97</b>；High 与 Max 取整同为 60 分，High 便宜 57%。官方 list 价 $2/M 输入、$6/M 输出、$0.20/M 缓存，<b>beta 期 5 折</b>（$1/$3/$0.10）；AA 按 list 价计任务成本，故 beta 期间实际支出约为图上的一半。AA 同时把 <b>Grok 4.7</b> 标为 deprecated（继任者 Grok 5），三档转默认隐藏。current 点 79 → 80、待测表仍 6 个；三锚点与推荐均不变。</p>
       </article>
     </section>
 
@@ -188,7 +188,7 @@
         <div><span>纯编码最低门槛</span><b>GLM Coding Lite</b><small>$12.6/月促销价，10k credits/week；GLM-5.4 已全档可用，周额度 1.5×</small></div>
         <div><span>国内综合</span><b>Kimi Plus（中国区新套餐）</b><small>¥99/月，Code + Agent；免周限额，仍有滚动 5 小时及共享月度额度</small></div>
       </div>
-      <p class="disclaimer"><strong>xAI / Grok（AA v5.1.1）：</strong>Grok 4.7 的 AA v5.1.1 实测为 Low 28/$4.28、High 34/$11.60、XHigh 34/$14.48（12-31 同版重测任务成本，指数未变）；单价仍是 $2/M 输入、$6/M 输出（≥200K 上下文 $4/$12），任务成本高来自 AA 每任务实际约 13.3M 输入、126k 输出。官方 API 支持 Low / Medium / High（默认）/ XHigh，4.7 Medium 没有 AA 配对成本，故不生成估算点。Grok 4.6 已被 AA 标为 deprecated（superseded by Grok 4.7，重测降为 18 小时），只有 XHigh 31 / $4.68 一组 v5.0.2 配对实测，v5.1.1 未重测，按弃用点保留并默认隐藏。新 X Subscription：Plus $8、Premium $30、Super $100、Ultra $200/月，分别为 Plus 1×、4×、15×、50× 共享每周使用额度；Grok Bot 仅 Premium 及以上包含，且用量计入同一周额度池而非独立加成；<b>Cursor 已于 2026-11-30 更名为 Grok Build</b>（桌面 App + 终端 TUI，含 Cursor 的 agent harness 与第三方模型），Grok 模型额度由 Grok 与 Grok Build 共用，API 调用单独收费。旧 SuperGrok 订户可保留原订阅。<a href="https://x.ai/pricing" target="_blank" rel="noopener noreferrer">官方套餐</a> · <a href="https://docs.grok.com/developers/models" target="_blank" rel="noopener noreferrer">官方模型与价格</a> · <a href="https://artificialanalysis.ai/models/grok-4-7" target="_blank" rel="noopener noreferrer">AA Grok 4.7</a>。</p>
+      <p class="disclaimer"><strong>xAI / Grok（AA v5.1.1）：</strong>SpaceX 于 <b>2026-12-31</b> 发布 <b>Grok 5</b>（beta 申请制，1.8T 参数 looped）：Ultra 订户与封闭测试参与者可用，其他人申请；API 模型 <code>grok-5-beta</code> <b>仅限受邀企业团队</b>，AA 模型页也标 no publicly available API。reasoning 支持 <b>low / medium（默认）/ high / max</b>，上下文 576K（AA 记 500K）。单价 list <b>$2/M 输入、$6/M 输出、$0.20/M 缓存输入</b>，<b>beta 期 5 折</b>（$1/$3/$0.10）；prompt ≥256K 时整请求按 $4/$12；beta 后 1M 长上下文档按标准价 3×。AA v5.1.1 四档实测：Low <b>48 / $0.47</b>、Medium <b>57 / $1.76</b>、High <b>60 / $2.98</b>、Max <b>60 / $6.97</b>（High 与 Max 同分、便宜 57%）；AA 按 list 价计任务成本，故 beta 期间实际支出约为图上的一半。<b>Grok 4.7 已被 AA 标为 deprecated</b>（superseded by Grok 5，重测降为 18 小时），三档 Low 28/$4.28、High 34/$11.60、XHigh 34/$14.48 转默认隐藏；官方文档仍以 grok-4.7 为默认 API 模型，$2/$6（≥200K $4/$12）不变。Grok 4.6 同为 deprecated，仅 XHigh 31 / $4.68 为 v5.0.2 末次实测，保留在隐藏层。新 X Subscription：Plus $8、Premium $30、Super $100、Ultra $200/月，分别为 Plus 1×、4×、15×、50× 共享每周使用额度；Grok Bot 仅 Premium 及以上包含，且用量计入同一周额度池而非独立加成；<b>Cursor 已于 2026-11-30 更名为 Grok Build</b>，Grok 模型额度由 Grok 与 Grok Build 共用，API 调用单独收费。旧 SuperGrok 订户可保留原订阅。<a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener noreferrer">Grok 5 官方公告</a> · <a href="https://docs.grok.com/developers/grok-5-beta" target="_blank" rel="noopener noreferrer">Grok 5 Beta 模型页</a> · <a href="https://docs.grok.com/x-subscription/pricing" target="_blank" rel="noopener noreferrer">官方套餐</a> · <a href="https://docs.grok.com/developers/models" target="_blank" rel="noopener noreferrer">官方模型与价格</a> · <a href="https://artificialanalysis.ai/models/grok-5" target="_blank" rel="noopener noreferrer">AA Grok 5</a> · <a href="https://artificialanalysis.ai/models/grok-4-7" target="_blank" rel="noopener noreferrer">AA Grok 4.7</a>。</p>
       <p class="disclaimer"><strong>OpenAI GPT-6.3 Astra（2026-12-11）：</strong>新旗舰 <code>gpt-6.3-astra</code> 接替 GPT-6.2 Astra，<b>API 单价不变</b>（$8/M 输入、$0.40/M 缓存输入、$40/M 输出），Fast 模式 $16/$80；输入超 272K tokens 时整请求按 $16/$60 计；1.05M 上下文、128K 最大输出。reasoning 档位 low / medium / high / xhigh / max（默认 medium），另有按时间预算推进的 persistent 模式（官方建议此时不传 effort）。AA v5.1.1 五档实测：low <strong>39 / $0.41</strong>、medium <strong>54 / $1.20</strong>、high <strong>58 / $2.40</strong>、xhigh <strong>59 / $3.39</strong>、max <strong>61 / $9.33</strong>；persistent 首次拿到配对实测 <strong>61 / $32.18</strong>（12-31 同版重测，原 $30.53），本轮单独入图，修正系数保持 1.00×。ChatGPT Plus / Pro / Business 的 Astra 用量为 GPT-6.2 时代的 <b>3 倍</b>。AA 已把 GPT-6.2 Astra 标为 deprecated，但其 API 条目仍 Active。<a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">官方公告</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">模型页</a> · <a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener noreferrer">AA Astra 6.3</a>。</p>
       <p class="disclaimer"><strong>Z.ai GLM-5.4（11-23 发布，12-02 起按量 API 开放）：</strong>Z.ai 首个 <b>Loop Transformer</b> 旗舰，基座约 750B 参数（官方称达到 2T–3T 参数级智能），28 层共享权重循环两轮；1M 上下文、128K 最大输出、原生视觉；已面向全部 <b>GLM Coding Plan</b> 档位开放，周额度为 GLM-5.3 的 <b>1.5×</b>；按量单价 <b>$1.4/M 输入、$0.26/M 缓存命中、$4.4/M 输出</b>，<code>reasoning_effort</code> 支持 low / high / max（默认 max）。<b>AA v5.1.1 实测：Max 37 / $9.25、Low 27 / $8.42</b>（12-30 按 AA 重测后的任务成本更新），两档入主图；High 在 v5.1.1 尚无配对实测（v5.0.2 为 36 / $3.30），列入待测表，不插值。<b>AA 已把 GLM-5.3 标为 deprecated</b>（官方仍以同价售卖、AA 改为每 18 小时重测），本页两档随之改为 deprecated 并默认隐藏。Z.ai 已于 2026-12-23 在 Hugging Face 开放 GLM-5.4 权重（约 780 GB，自定义 GLM-5.4 许可），AA 同步改标为 open weights；本页按开放权重归类。<a href="https://docs.z.ai/guides/llm/glm-5.4" target="_blank" rel="noopener noreferrer">官方文档</a> · <a href="https://docs.z.ai/guides/overview/pricing" target="_blank" rel="noopener noreferrer">官方定价</a> · <a href="https://artificialanalysis.ai/models/glm-5-4" target="_blank" rel="noopener noreferrer">AA GLM-5.4</a> · <a href="https://docs.bigmodel.cn/cn/coding-plan/overview" target="_blank" rel="noopener noreferrer">Coding Plan 额度</a>。</p>
       <p class="disclaimer"><strong>Xiaomi MiMo V2.6（9/22 发布）：</strong>AA v5.1.1 给 Pro 的实测是 27 / $0.32（MIT 权重，仍是最便宜的开放权重实测点）。Flash 在 v5.1.1 暂无实测（v5.0.2 为 27 / $0.13），不沿用旧值，已移入待测表。Pro UltraSpeed 输出速度最高 20 倍，但海外 API 价格为普通 Pro 的 10 倍，缺少独立 AA 实测，不作为第三个能力点。Token Plan 方面，官方 11-19 起 Pro / Max 两档限时支持 UltraSpeed（Lite / Standard 不含），其 token 抵扣为普通 Pro 的 10×。官方海外实时 API（每百万 tokens）：Pro 输入 $0.435 / 输出 $0.87；Flash $0.14 / $0.28；UltraSpeed $4.35 / $8.70。Token Plan 与按量 API 余额互不通用，原 V2.5-Pro / V2.5 已于 10/21 停用。<a href="https://mimo.mi.com/docs/pricing" target="_blank" rel="noopener noreferrer">官方 API 定价</a> · <a href="https://mimo.mi.com/docs/en-US/updates/model" target="_blank" rel="noopener noreferrer">模型发布</a> · <a href="https://artificialanalysis.ai/models/mimo-v2-6-pro" target="_blank" rel="noopener noreferrer">AA MiMo V2.6 Pro</a>。</p>
@@ -207,7 +207,7 @@
         <thead><tr><th>Provider</th><th>Plan</th><th>价格</th><th>适合</th><th>说明</th></tr></thead><tbody></tbody>
       </table></div>
       <p class="disclaimer"><strong>Anthropic / OpenAI 套餐政策（10-28 至 10-30）：</strong>Claude 的 $200 档已由 <strong>Max 20x 更名为 Ultra</strong>（价格不变、存量自动迁移）：每周 10× Pro、认证账户无 5 小时上限、含 $200/月 API credit；$100 档定名 <strong>Claude Max</strong>（5× Pro + $100/月 credit）。Fable（5.2）在 Max/Ultra 内最多占周额度 50%，Pro 需 usage credits。OpenAI 于 10-29 将 Pro 100/Pro 500 的 Work/Codex 内含用量翻倍，并取消 9-29 的 Pro 200 削减，Pro 200 一并翻倍到同一上限；10-28 起 Pro/Business 另可领月度 API credits（Pro 100/200/500 为 $100/$200/$500，按量到期不结转，与 ChatGPT 用量分开）。<strong>另据官方 2026-12-14 起生效的说明：Plus / Pro / Business 的 ChatGPT 与 Codex 用量已合并为一份按 token 计量的额度</strong>——Instant 文本聊天不限量且不计入，Plus 与 Business Standard 同时受 5 小时 + 每周两个窗口约束，Pro 与 Business Premium 只有每周窗口，官方未公布各档 token 数额；订阅价格不变。<a href="https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan" target="_blank" rel="noopener noreferrer">Anthropic Ultra</a> · <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">OpenAI 发布说明</a> · <a href="https://developers.openai.com/api/docs/guides/chatgpt-api-credits" target="_blank" rel="noopener noreferrer">OpenAI API credits</a>。</p>
-      <p class="disclaimer">套餐、促销与限额变化频繁；本页记录的是 2026-12-31 可核实信息。购买前以各厂商结算页为准。</p>
+      <p class="disclaimer">套餐、促销与限额变化频繁；本页记录的是 2027-01-01 可核实信息。购买前以各厂商结算页为准。</p>
     </section>
 
     <section class="card methodology-card">
@@ -229,7 +229,7 @@
       </details>
     </section>
 
-    <footer>Data snapshot: 2026-12-31 · Static site · No tracking · Built for GitHub Pages · <a href="https://github.com/blackkcold/frontier-model-efficiency-map">源代码 / Source</a> · <a href="https://github.com/blackkcold/frontier-model-efficiency-map#数据可信度">数据口径 / Data limits</a></footer>
+    <footer>Data snapshot: 2027-01-01 · Static site · No tracking · Built for GitHub Pages · <a href="https://github.com/blackkcold/frontier-model-efficiency-map">源代码 / Source</a> · <a href="https://github.com/blackkcold/frontier-model-efficiency-map#数据可信度">数据口径 / Data limits</a></footer>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
